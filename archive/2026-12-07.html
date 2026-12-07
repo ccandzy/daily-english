@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>移民家庭如何保持自己的文化</title>
+  <style>
+    :root {
+      --bg-a: #f4efe7;
+      --bg-b: #dcecf2;
+      --paper: #fffdf8;
+      --sidebar: #edf6fb;
+      --ink: #22363c;
+      --muted: #64777c;
+      --accent: #11765f;
+      --accent-deep: #0b5948;
+      --line: #cad9dd;
+      --hover: #d8f4ec;
+      --tooltip: #17353a;
+      --soft: #edf9f4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.55), transparent 28%),
+        linear-gradient(145deg, var(--bg-a) 0%, var(--bg-b) 100%);
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 28px auto;
+      padding: 18px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(280px, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card,
+    .sidebar {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 38px rgba(32, 67, 75, 0.08);
+    }
+
+    .card {
+      background: var(--paper);
+      padding: 30px;
+    }
+
+    .sidebar {
+      background: var(--sidebar);
+      padding: 22px;
+      position: sticky;
+      top: 18px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 45px);
+      line-height: 1.12;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .meta {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tip {
+      margin: 0 0 24px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      background: var(--soft);
+      color: #28544b;
+    }
+
+    .article-block {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .article-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .article-block p {
+      margin: 0 0 12px;
+      font-size: 21px;
+    }
+
+    .toggle-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--accent);
+      color: #f7fffd;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-deep);
+    }
+
+    .translation {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f3fcf8;
+      color: #355556;
+      font-size: 16px;
+    }
+
+    .translation.show {
+      display: block;
+    }
+
+    .word {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+      border-radius: 5px;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+
+    .word:hover {
+      background: var(--hover);
+    }
+
+    .word:hover::after,
+    .word:active::after,
+    .word:focus-visible::after,
+    .word.is-open::after {
+      content: attr(data-meaning);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      min-width: 64px;
+      max-width: 180px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--tooltip);
+      color: #f4fdfd;
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+      z-index: 2;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(17, 118, 95, 0.12);
+      color: var(--accent-deep);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .side-section {
+      margin-bottom: 22px;
+    }
+
+    .side-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .side-section ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .side-section li {
+      margin-bottom: 10px;
+      color: #304248;
+      font-size: 15px;
+    }
+
+    .grammar-card {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .grammar-card summary { cursor: pointer; color: var(--accent-deep); }
+    .grammar-card p { margin: 10px 0 0; font-size: 15px; }
+    .grammar-sentence { color: var(--ink); }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: var(--accent-deep);
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        margin: 14px auto;
+        padding: 10px;
+      }
+
+      .card,
+      .sidebar {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .article-block p {
+        font-size: 18px;
+      }
+
+      .word:hover::after,
+      .word:active::after,
+      .word:focus-visible::after,
+      .word.is-open::after {
+        left: 0;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="layout">
+      <main class="card">
+        <h1>移民家庭如何保持自己的文化</h1>
+        <p class="meta">Date: 2026-12-07 | Level: B1 (target) | Topic: migration and cultural identity — how migrant families keep their home culture alive at home</p>
+        <p class="tip">读的时候注意“在家”和“在外”两种场合的对比，这能帮你理解移民家庭的文化选择。</p>
+        <section id="article">
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="when" data-meaning="点击或悬浮可翻译">When</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="family" data-meaning="点击或悬浮可翻译">family</span> <span class="word" tabindex="0" data-word="moves" data-meaning="点击或悬浮可翻译">moves</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="new" data-meaning="点击或悬浮可翻译">new</span> <span class="word" tabindex="0" data-word="country" data-meaning="点击或悬浮可翻译">country</span>, <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="children" data-meaning="点击或悬浮可翻译">children</span> <span class="word" tabindex="0" data-word="often" data-meaning="点击或悬浮可翻译">often</span> <span class="word" tabindex="0" data-word="learn" data-meaning="点击或悬浮可翻译">learn</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="new" data-meaning="点击或悬浮可翻译">new</span> <span class="word" tabindex="0" data-word="language" data-meaning="点击或悬浮可翻译">language</span> <span class="word" tabindex="0" data-word="quickly" data-meaning="点击或悬浮可翻译">quickly.</span> <span class="word" tabindex="0" data-word="at" data-meaning="点击或悬浮可翻译">At</span> <span class="word" tabindex="0" data-word="school" data-meaning="点击或悬浮可翻译">school</span>, <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">they</span> <span class="word" tabindex="0" data-word="speak" data-meaning="点击或悬浮可翻译">speak</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="local" data-meaning="点击或悬浮可翻译">local</span> <span class="word" tabindex="0" data-word="language" data-meaning="点击或悬浮可翻译">language</span> <span class="word" tabindex="0" data-word="all" data-meaning="点击或悬浮可翻译">all</span> <span class="word" tabindex="0" data-word="day" data-meaning="点击或悬浮可翻译">day.</span> <span class="word" tabindex="0" data-word="at" data-meaning="点击或悬浮可翻译">At</span> <span class="word" tabindex="0" data-word="home" data-meaning="点击或悬浮可翻译">home</span>, <span class="word" tabindex="0" data-word="their" data-meaning="点击或悬浮可翻译">their</span> <span class="word" tabindex="0" data-word="parents" data-meaning="点击或悬浮可翻译">parents</span> <span class="word" tabindex="0" data-word="may" data-meaning="点击或悬浮可翻译">may</span> <span class="word" tabindex="0" data-word="still" data-meaning="点击或悬浮可翻译">still</span> <span class="word" tabindex="0" data-word="speak" data-meaning="点击或悬浮可翻译">speak</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="old" data-meaning="点击或悬浮可翻译">old</span> <span class="word" tabindex="0" data-word="language" data-meaning="点击或悬浮可翻译">language.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="creates" data-meaning="点击或悬浮可翻译">creates</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="small" data-meaning="点击或悬浮可翻译">small</span> <span class="word" tabindex="0" data-word="gap" data-meaning="点击或悬浮可翻译">gap</span> <span class="word" tabindex="0" data-word="between" data-meaning="点击或悬浮可翻译">between</span> <span class="word" tabindex="0" data-word="two" data-meaning="点击或悬浮可翻译">two</span> <span class="word" tabindex="0" data-word="worlds" data-meaning="点击或悬浮可翻译">worlds.</span> <span class="word" tabindex="0" data-word="many" data-meaning="点击或悬浮可翻译">Many</span> <span class="word" tabindex="0" data-word="parents" data-meaning="点击或悬浮可翻译">parents</span> <span class="word" tabindex="0" data-word="worry" data-meaning="点击或悬浮可翻译">worry</span> <span class="word" tabindex="0" data-word="about" data-meaning="点击或悬浮可翻译">about</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">this</span> <span class="word" tabindex="0" data-word="gap" data-meaning="点击或悬浮可翻译">gap.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="want" data-meaning="点击或悬浮可翻译">want</span> <span class="word" tabindex="0" data-word="their" data-meaning="点击或悬浮可翻译">their</span> <span class="word" tabindex="0" data-word="children" data-meaning="点击或悬浮可翻译">children</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="remember" data-meaning="点击或悬浮可翻译">remember</span> <span class="word" tabindex="0" data-word="where" data-meaning="点击或悬浮可翻译">where</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="family" data-meaning="点击或悬浮可翻译">family</span> <span class="word" tabindex="0" data-word="came" data-meaning="点击或悬浮可翻译">came</span> <span class="word" tabindex="0" data-word="from" data-meaning="点击或悬浮可翻译">from.</span> <span class="word" tabindex="0" data-word="so" data-meaning="点击或悬浮可翻译">So</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">they</span> <span class="word" tabindex="0" data-word="make" data-meaning="点击或悬浮可翻译">make</span> <span class="word" tabindex="0" data-word="simple" data-meaning="点击或悬浮可翻译">simple</span> <span class="word" tabindex="0" data-word="rules" data-meaning="点击或悬浮可翻译">rules.</span> <span class="word" tabindex="0" data-word="for" data-meaning="点击或悬浮可翻译">For</span> <span class="word" tabindex="0" data-word="example" data-meaning="点击或悬浮可翻译">example</span>, <span class="word" tabindex="0" data-word="dinner" data-meaning="点击或悬浮可翻译">dinner</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="always" data-meaning="点击或悬浮可翻译">always</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="home" data-meaning="点击或悬浮可翻译">home</span> <span class="word" tabindex="0" data-word="language" data-meaning="点击或悬浮可翻译">language.</span> <span class="word" tabindex="0" data-word="or" data-meaning="点击或悬浮可翻译">Or</span> <span class="word" tabindex="0" data-word="every" data-meaning="点击或悬浮可翻译">every</span> <span class="word" tabindex="0" data-word="sunday" data-meaning="点击或悬浮可翻译">Sunday</span>, <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="family" data-meaning="点击或悬浮可翻译">family</span> <span class="word" tabindex="0" data-word="cooks" data-meaning="点击或悬浮可翻译">cooks</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="traditional" data-meaning="点击或悬浮可翻译">traditional</span> <span class="word" tabindex="0" data-word="meal" data-meaning="点击或悬浮可翻译">meal</span> <span class="word" tabindex="0" data-word="together" data-meaning="点击或悬浮可翻译">together.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(0, this)">显示中文翻译</button>
+          <div class="translation" id="translation-0">当一个家庭搬到新的国家时，孩子们往往很快学会新的语言。在学校，他们整天说当地语言。在家里，父母可能仍然说原来的语言。这在两个世界之间产生了一个小小的差距。许多父母担心这个差距。他们希望孩子记住这个家庭来自哪里。所以他们制定一些简单的规则。例如，晚饭时总是说家乡话。或者每个星期天，全家人一起做一顿传统饭菜。</div>
+        </div>
+      
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="but" data-meaning="点击或悬浮可翻译">But</span> <span class="word" tabindex="0" data-word="keeping" data-meaning="点击或悬浮可翻译">keeping</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="culture" data-meaning="点击或悬浮可翻译">culture</span> <span class="word" tabindex="0" data-word="alive" data-meaning="点击或悬浮可翻译">alive</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="not" data-meaning="点击或悬浮可翻译">not</span> <span class="word" tabindex="0" data-word="always" data-meaning="点击或悬浮可翻译">always</span> <span class="word" tabindex="0" data-word="easy" data-meaning="点击或悬浮可翻译">easy.</span> <span class="word" tabindex="0" data-word="children" data-meaning="点击或悬浮可翻译">Children</span> <span class="word" tabindex="0" data-word="may" data-meaning="点击或悬浮可翻译">may</span> <span class="word" tabindex="0" data-word="feel" data-meaning="点击或悬浮可翻译">feel</span> <span class="word" tabindex="0" data-word="shy" data-meaning="点击或悬浮可翻译">shy</span> <span class="word" tabindex="0" data-word="about" data-meaning="点击或悬浮可翻译">about</span> <span class="word" tabindex="0" data-word="their" data-meaning="点击或悬浮可翻译">their</span> <span class="word" tabindex="0" data-word="home" data-meaning="点击或悬浮可翻译">home</span> <span class="word" tabindex="0" data-word="language" data-meaning="点击或悬浮可翻译">language</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="front" data-meaning="点击或悬浮可翻译">front</span> <span class="word" tabindex="0" data-word="of" data-meaning="点击或悬浮可翻译">of</span> <span class="word" tabindex="0" data-word="friends" data-meaning="点击或悬浮可翻译">friends.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="may" data-meaning="点击或悬浮可翻译">may</span> <span class="word" tabindex="0" data-word="want" data-meaning="点击或悬浮可翻译">want</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="fit" data-meaning="点击或悬浮可翻译">fit</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="seem" data-meaning="点击或悬浮可翻译">seem</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="same" data-meaning="点击或悬浮可翻译">same</span> <span class="word" tabindex="0" data-word="as" data-meaning="点击或悬浮可翻译">as</span> <span class="word" tabindex="0" data-word="everyone" data-meaning="点击或悬浮可翻译">everyone</span> <span class="word" tabindex="0" data-word="else" data-meaning="点击或悬浮可翻译">else.</span> <span class="word" tabindex="0" data-word="parents" data-meaning="点击或悬浮可翻译">Parents</span>, <span class="word" tabindex="0" data-word="on" data-meaning="点击或悬浮可翻译">on</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="other" data-meaning="点击或悬浮可翻译">other</span> <span class="word" tabindex="0" data-word="hand" data-meaning="点击或悬浮可翻译">hand</span>, <span class="word" tabindex="0" data-word="may" data-meaning="点击或悬浮可翻译">may</span> <span class="word" tabindex="0" data-word="feel" data-meaning="点击或悬浮可翻译">feel</span> <span class="word" tabindex="0" data-word="that" data-meaning="点击或悬浮可翻译">that</span> <span class="word" tabindex="0" data-word="something" data-meaning="点击或悬浮可翻译">something</span> <span class="word" tabindex="0" data-word="important" data-meaning="点击或悬浮可翻译">important</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="slipping" data-meaning="点击或悬浮可翻译">slipping</span> <span class="word" tabindex="0" data-word="away" data-meaning="点击或悬浮可翻译">away.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="real" data-meaning="点击或悬浮可翻译">real</span> <span class="word" tabindex="0" data-word="trade-off" data-meaning="点击或悬浮可翻译">trade-off.</span> <span class="word" tabindex="0" data-word="if" data-meaning="点击或悬浮可翻译">If</span> <span class="word" tabindex="0" data-word="parents" data-meaning="点击或悬浮可翻译">parents</span> <span class="word" tabindex="0" data-word="push" data-meaning="点击或悬浮可翻译">push</span> <span class="word" tabindex="0" data-word="too" data-meaning="点击或悬浮可翻译">too</span> <span class="word" tabindex="0" data-word="hard" data-meaning="点击或悬浮可翻译">hard</span>, <span class="word" tabindex="0" data-word="children" data-meaning="点击或悬浮可翻译">children</span> <span class="word" tabindex="0" data-word="may" data-meaning="点击或悬浮可翻译">may</span> <span class="word" tabindex="0" data-word="turn" data-meaning="点击或悬浮可翻译">turn</span> <span class="word" tabindex="0" data-word="away" data-meaning="点击或悬浮可翻译">away</span> <span class="word" tabindex="0" data-word="from" data-meaning="点击或悬浮可翻译">from</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="old" data-meaning="点击或悬浮可翻译">old</span> <span class="word" tabindex="0" data-word="culture" data-meaning="点击或悬浮可翻译">culture.</span> <span class="word" tabindex="0" data-word="if" data-meaning="点击或悬浮可翻译">If</span> <span class="word" tabindex="0" data-word="parents" data-meaning="点击或悬浮可翻译">parents</span> <span class="word" tabindex="0" data-word="say" data-meaning="点击或悬浮可翻译">say</span> <span class="word" tabindex="0" data-word="nothing" data-meaning="点击或悬浮可翻译">nothing</span>, <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="language" data-meaning="点击或悬浮可翻译">language</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="customs" data-meaning="点击或悬浮可翻译">customs</span> <span class="word" tabindex="0" data-word="may" data-meaning="点击或悬浮可翻译">may</span> <span class="word" tabindex="0" data-word="slowly" data-meaning="点击或悬浮可翻译">slowly</span> <span class="word" tabindex="0" data-word="disappear" data-meaning="点击或悬浮可翻译">disappear.</span> <span class="word" tabindex="0" data-word="many" data-meaning="点击或悬浮可翻译">Many</span> <span class="word" tabindex="0" data-word="families" data-meaning="点击或悬浮可翻译">families</span> <span class="word" tabindex="0" data-word="find" data-meaning="点击或悬浮可翻译">find</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="middle" data-meaning="点击或悬浮可翻译">middle</span> <span class="word" tabindex="0" data-word="way" data-meaning="点击或悬浮可翻译">way.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="keep" data-meaning="点击或悬浮可翻译">keep</span> <span class="word" tabindex="0" data-word="traditions" data-meaning="点击或悬浮可翻译">traditions</span> <span class="word" tabindex="0" data-word="at" data-meaning="点击或悬浮可翻译">at</span> <span class="word" tabindex="0" data-word="home" data-meaning="点击或悬浮可翻译">home</span> <span class="word" tabindex="0" data-word="but" data-meaning="点击或悬浮可翻译">but</span> <span class="word" tabindex="0" data-word="let" data-meaning="点击或悬浮可翻译">let</span> <span class="word" tabindex="0" data-word="children" data-meaning="点击或悬浮可翻译">children</span> <span class="word" tabindex="0" data-word="choose" data-meaning="点击或悬浮可翻译">choose</span> <span class="word" tabindex="0" data-word="how" data-meaning="点击或悬浮可翻译">how</span> <span class="word" tabindex="0" data-word="much" data-meaning="点击或悬浮可翻译">much</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="join" data-meaning="点击或悬浮可翻译">join</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(1, this)">显示中文翻译</button>
+          <div class="translation" id="translation-1">但是让一种文化保持活力并不总是容易的。孩子们在朋友面前可能对自己的家乡话感到害羞。他们可能想融入，想和别人看起来一样。另一方面，父母可能觉得重要的东西正在慢慢流失。这是一个真实的取舍。如果父母逼得太紧，孩子可能会远离旧文化。如果父母什么都不说，语言和习俗可能会慢慢消失。许多家庭找到了一条中间道路。他们在家保留传统，但让孩子自己选择参与多少。</div>
+        </div>
+      
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">In</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="end" data-meaning="点击或悬浮可翻译">end</span>, <span class="word" tabindex="0" data-word="cultural" data-meaning="点击或悬浮可翻译">cultural</span> <span class="word" tabindex="0" data-word="identity" data-meaning="点击或悬浮可翻译">identity</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="not" data-meaning="点击或悬浮可翻译">not</span> <span class="word" tabindex="0" data-word="all" data-meaning="点击或悬浮可翻译">all</span> <span class="word" tabindex="0" data-word="or" data-meaning="点击或悬浮可翻译">or</span> <span class="word" tabindex="0" data-word="nothing" data-meaning="点击或悬浮可翻译">nothing.</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">A</span> <span class="word" tabindex="0" data-word="child" data-meaning="点击或悬浮可翻译">child</span> <span class="word" tabindex="0" data-word="can" data-meaning="点击或悬浮可翻译">can</span> <span class="word" tabindex="0" data-word="speak" data-meaning="点击或悬浮可翻译">speak</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="new" data-meaning="点击或悬浮可翻译">new</span> <span class="word" tabindex="0" data-word="language" data-meaning="点击或悬浮可翻译">language</span> <span class="word" tabindex="0" data-word="at" data-meaning="点击或悬浮可翻译">at</span> <span class="word" tabindex="0" data-word="school" data-meaning="点击或悬浮可翻译">school</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="still" data-meaning="点击或悬浮可翻译">still</span> <span class="word" tabindex="0" data-word="enjoy" data-meaning="点击或悬浮可翻译">enjoy</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="grandmother&#39;s" data-meaning="点击或悬浮可翻译">grandmother&#39;s</span> <span class="word" tabindex="0" data-word="soup" data-meaning="点击或悬浮可翻译">soup</span> <span class="word" tabindex="0" data-word="at" data-meaning="点击或悬浮可翻译">at</span> <span class="word" tabindex="0" data-word="home" data-meaning="点击或悬浮可翻译">home.</span> <span class="word" tabindex="0" data-word="small" data-meaning="点击或悬浮可翻译">Small</span> <span class="word" tabindex="0" data-word="habits" data-meaning="点击或悬浮可翻译">habits</span> <span class="word" tabindex="0" data-word="often" data-meaning="点击或悬浮可翻译">often</span> <span class="word" tabindex="0" data-word="matter" data-meaning="点击或悬浮可翻译">matter</span> <span class="word" tabindex="0" data-word="more" data-meaning="点击或悬浮可翻译">more</span> <span class="word" tabindex="0" data-word="than" data-meaning="点击或悬浮可翻译">than</span> <span class="word" tabindex="0" data-word="big" data-meaning="点击或悬浮可翻译">big</span> <span class="word" tabindex="0" data-word="rules" data-meaning="点击或悬浮可翻译">rules.</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">A</span> <span class="word" tabindex="0" data-word="song" data-meaning="点击或悬浮可翻译">song</span>, <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="holiday" data-meaning="点击或悬浮可翻译">holiday</span>, <span class="word" tabindex="0" data-word="or" data-meaning="点击或悬浮可翻译">or</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="photo" data-meaning="点击或悬浮可翻译">photo</span> <span class="word" tabindex="0" data-word="on" data-meaning="点击或悬浮可翻译">on</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="wall" data-meaning="点击或悬浮可翻译">wall</span> <span class="word" tabindex="0" data-word="can" data-meaning="点击或悬浮可翻译">can</span> <span class="word" tabindex="0" data-word="keep" data-meaning="点击或悬浮可翻译">keep</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="connection" data-meaning="点击或悬浮可翻译">connection</span> <span class="word" tabindex="0" data-word="alive" data-meaning="点击或悬浮可翻译">alive.</span> <span class="word" tabindex="0" data-word="over" data-meaning="点击或悬浮可翻译">Over</span> <span class="word" tabindex="0" data-word="time" data-meaning="点击或悬浮可翻译">time</span>, <span class="word" tabindex="0" data-word="many" data-meaning="点击或悬浮可翻译">many</span> <span class="word" tabindex="0" data-word="families" data-meaning="点击或悬浮可翻译">families</span> <span class="word" tabindex="0" data-word="create" data-meaning="点击或悬浮可翻译">create</span> <span class="word" tabindex="0" data-word="something" data-meaning="点击或悬浮可翻译">something</span> <span class="word" tabindex="0" data-word="new" data-meaning="点击或悬浮可翻译">new</span>: <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="mix" data-meaning="点击或悬浮可翻译">mix</span> <span class="word" tabindex="0" data-word="of" data-meaning="点击或悬浮可翻译">of</span> <span class="word" tabindex="0" data-word="old" data-meaning="点击或悬浮可翻译">old</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="new" data-meaning="点击或悬浮可翻译">new.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="do" data-meaning="点击或悬浮可翻译">do</span> <span class="word" tabindex="0" data-word="not" data-meaning="点击或悬浮可翻译">not</span> <span class="word" tabindex="0" data-word="lose" data-meaning="点击或悬浮可翻译">lose</span> <span class="word" tabindex="0" data-word="their" data-meaning="点击或悬浮可翻译">their</span> <span class="word" tabindex="0" data-word="past" data-meaning="点击或悬浮可翻译">past.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="carry" data-meaning="点击或悬浮可翻译">carry</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">it</span> <span class="word" tabindex="0" data-word="with" data-meaning="点击或悬浮可翻译">with</span> <span class="word" tabindex="0" data-word="them" data-meaning="点击或悬浮可翻译">them</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="new" data-meaning="点击或悬浮可翻译">new</span> <span class="word" tabindex="0" data-word="shape" data-meaning="点击或悬浮可翻译">shape.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(2, this)">显示中文翻译</button>
+          <div class="translation" id="translation-2">最终，文化认同并不是全有或全无。一个孩子可以在学校说新语言，同时在家里享受奶奶做的汤。小习惯往往比大规则更重要。一首歌、一个节日，或者墙上的一张照片，都能让联系保持下去。随着时间推移，许多家庭创造出新的东西：旧与新的混合。他们并没有失去过去。他们以一种新的形式把它带在身边。</div>
+        </div>
+      </section>
+        <p class="footer">
+          AI-generated lesson for daily English reading.
+          <br>Word translation on hover or tap uses the MyMemory public translation API.
+          <br>Site: <a href="https://ccandzy.github.io/daily-english/">https://ccandzy.github.io/daily-english/</a>
+        </p>
+      </main>
+
+      <aside class="sidebar">
+        <div class="side-section">
+          <span class="label">Phrases</span>
+          <h2>Short Phrases</h2>
+          <ul><li><strong>fit in</strong>: 融入（群体）</li><li><strong>on the other hand</strong>: 另一方面</li><li><strong>turn away from</strong>: 远离；不再接受</li><li><strong>join in</strong>: 参与；加入</li><li><strong>all or nothing</strong>: 全有或全无；非此即彼</li></ul>
+        </div>
+
+        <div class="side-section">
+          <span class="label">Hard Words</span>
+          <h2>Difficult Words</h2>
+          <ul><li><strong>gap</strong>: 差距；隔阂</li><li><strong>traditional</strong>: 传统的</li><li><strong>trade-off</strong>: 取舍；权衡</li><li><strong>custom</strong>: 习俗；风俗</li><li><strong>connection</strong>: 联系；连结</li></ul>
+        </div>
+
+        <div class="side-section">
+          <span class="label">Common Words</span>
+          <h2>Useful Words</h2>
+          <ul><li><strong>move</strong>: 搬家；移动</li><li><strong>language</strong>: 语言</li><li><strong>worry</strong>: 担心</li><li><strong>rule</strong>: 规则</li><li><strong>choose</strong>: 选择</li></ul>
+        </div>
+        <section class="side-section" aria-label="语法小课堂">
+    <span class="label">Grammar</span>
+    <h2>语法小课堂</h2>
+    
+    <details class="grammar-card">
+      <summary>一般现在时表示习惯</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>At school, they speak the local language all day.</p>
+      <p><strong>结构：</strong>主语 + 动词原形/动词-s + 其他</p>
+      <p><strong>说明：</strong>一般现在时用来描述经常发生的动作或日常习惯。主语是第三人称单数时，动词要加 -s。</p>
+      <p><strong>仿写：</strong>She reads a book before bed every night.</p>
+      <p>她每天晚上睡觉前读一本书。</p>
+    </details>
+    <details class="grammar-card">
+      <summary>情态动词 may 表示“可能”</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>Children may feel shy about their home language in front of friends.</p>
+      <p><strong>结构：</strong>主语 + may + 动词原形</p>
+      <p><strong>说明：</strong>may 表示“可能”，语气比 will 更不确定，用来表达推测或可能性。后面直接跟动词原形。</p>
+      <p><strong>仿写：</strong>It may rain this afternoon.</p>
+      <p>今天下午可能会下雨。</p>
+    </details>
+    <details class="grammar-card">
+      <summary>if 引导的条件句（真实条件）</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>If parents push too hard, children may turn away from the old culture.</p>
+      <p><strong>结构：</strong>If + 一般现在时, 主语 + may/can/will + 动词原形</p>
+      <p><strong>说明：</strong>真实条件句表示“如果……就……”，条件部分用一般现在时，结果部分常用 may、can 或 will。注意条件部分不用 will。</p>
+      <p><strong>仿写：</strong>If you practice every day, you will improve.</p>
+      <p>如果你每天练习，你就会进步。</p>
+    </details>
+  </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const translationCache = new Map();
+    const words = Array.from(document.querySelectorAll(".word"));
+
+    for (const word of words) {
+      word.addEventListener("mouseenter", () => {
+        loadTranslation(word);
+      });
+
+      word.addEventListener("focus", () => {
+        loadTranslation(word);
+      });
+
+      word.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const willOpen = !word.classList.contains("is-open");
+        closeWordTooltips();
+        if (willOpen) {
+          word.classList.add("is-open");
+          loadTranslation(word);
+        }
+      });
+    }
+
+    document.addEventListener("click", () => {
+      closeWordTooltips();
+    });
+
+    function closeWordTooltips() {
+      for (const word of words) {
+        word.classList.remove("is-open");
+      }
+    }
+
+    async function loadTranslation(word) {
+      const key = word.dataset.word || normalizeWord(word.textContent || "");
+      if (!key) {
+        word.dataset.meaning = "暂无翻译";
+        return;
+      }
+
+      if (translationCache.has(key)) {
+        word.dataset.meaning = translationCache.get(key);
+        return;
+      }
+
+      word.dataset.meaning = "翻译中...";
+
+      try {
+        const params = new URLSearchParams({
+          q: key,
+          langpair: "en|zh-CN",
+          mt: "1"
+        });
+        const response = await fetch("https://api.mymemory.translated.net/get?" + params.toString());
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        const translated =
+          data?.responseData?.translatedText ||
+          data?.matches?.find((item) => item?.translation)?.translation ||
+          "";
+
+        const clean = normalizeTranslation(translated, key);
+        const finalMeaning = clean || "暂无翻译";
+        translationCache.set(key, finalMeaning);
+        word.dataset.meaning = finalMeaning;
+      } catch (error) {
+        const fallback = localFallback(key);
+        const finalMeaning = fallback || "翻译失败，请稍后再试";
+        translationCache.set(key, finalMeaning);
+        word.dataset.meaning = finalMeaning;
+      }
+    }
+
+    function normalizeWord(value) {
+      return String(value).toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+    }
+
+    function normalizeTranslation(value, sourceWord) {
+      const text = String(value || "").trim();
+      if (!text) {
+        return "";
+      }
+
+      const lowered = text.toLowerCase();
+      if (lowered === String(sourceWord).toLowerCase()) {
+        return "";
+      }
+
+      return text.replace(/^zh-cn\|/i, "").trim();
+    }
+
+    function localFallback(word) {
+      const fallback = {
+        a: "一个",
+        an: "一个",
+        and: "和",
+        are: "是",
+        in: "在……里",
+        is: "是",
+        of: "……的",
+        on: "在……上",
+        the: "这；这个",
+        to: "到；去；用于不定式"
+      };
+      return fallback[word] || "";
+    }
+
+    function toggleTranslation(index, button) {
+      const el = document.getElementById("translation-" + index);
+      const isOpen = el.classList.toggle("show");
+      button.textContent = isOpen ? "隐藏中文翻译" : "显示中文翻译";
+    }
+  </script>
+</body>
+</html>
