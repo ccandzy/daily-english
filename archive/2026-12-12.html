@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Does Sauerkraut Last So Long?</title>
+  <style>
+    :root {
+      --bg-a: #f4efe7;
+      --bg-b: #dcecf2;
+      --paper: #fffdf8;
+      --sidebar: #edf6fb;
+      --ink: #22363c;
+      --muted: #64777c;
+      --accent: #11765f;
+      --accent-deep: #0b5948;
+      --line: #cad9dd;
+      --hover: #d8f4ec;
+      --tooltip: #17353a;
+      --soft: #edf9f4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.55), transparent 28%),
+        linear-gradient(145deg, var(--bg-a) 0%, var(--bg-b) 100%);
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 28px auto;
+      padding: 18px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(280px, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card,
+    .sidebar {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 38px rgba(32, 67, 75, 0.08);
+    }
+
+    .card {
+      background: var(--paper);
+      padding: 30px;
+    }
+
+    .sidebar {
+      background: var(--sidebar);
+      padding: 22px;
+      position: sticky;
+      top: 18px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 45px);
+      line-height: 1.12;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .meta {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tip {
+      margin: 0 0 24px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      background: var(--soft);
+      color: #28544b;
+    }
+
+    .article-block {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .article-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .article-block p {
+      margin: 0 0 12px;
+      font-size: 21px;
+    }
+
+    .toggle-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--accent);
+      color: #f7fffd;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-deep);
+    }
+
+    .translation {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f3fcf8;
+      color: #355556;
+      font-size: 16px;
+    }
+
+    .translation.show {
+      display: block;
+    }
+
+    .word {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+      border-radius: 5px;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+
+    .word:hover {
+      background: var(--hover);
+    }
+
+    .word:hover::after,
+    .word:active::after,
+    .word:focus-visible::after,
+    .word.is-open::after {
+      content: attr(data-meaning);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      min-width: 64px;
+      max-width: 180px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--tooltip);
+      color: #f4fdfd;
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+      z-index: 2;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(17, 118, 95, 0.12);
+      color: var(--accent-deep);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .side-section {
+      margin-bottom: 22px;
+    }
+
+    .side-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .side-section ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .side-section li {
+      margin-bottom: 10px;
+      color: #304248;
+      font-size: 15px;
+    }
+
+    .grammar-card {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .grammar-card summary { cursor: pointer; color: var(--accent-deep); }
+    .grammar-card p { margin: 10px 0 0; font-size: 15px; }
+    .grammar-sentence { color: var(--ink); }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: var(--accent-deep);
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        margin: 14px auto;
+        padding: 10px;
+      }
+
+      .card,
+      .sidebar {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .article-block p {
+        font-size: 18px;
+      }
+
+      .word:hover::after,
+      .word:active::after,
+      .word:focus-visible::after,
+      .word.is-open::after {
+        left: 0;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="layout">
+      <main class="card">
+        <h1>Why Does Sauerkraut Last So Long?</h1>
+        <p class="meta">Date: 2026-12-12 | Level: B1 (target) | Topic: Fermentation and food culture — how salt and friendly bacteria preserve cabbage</p>
+        <p class="tip">阅读时先找出“盐”和“细菌”这两个关键词，注意它们各自的作用，这样更容易理解发酵的原理。</p>
+        <section id="article">
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="sauerkraut" data-meaning="点击或悬浮可翻译">Sauerkraut</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="simple" data-meaning="点击或悬浮可翻译">simple</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="just" data-meaning="点击或悬浮可翻译">just</span> <span class="word" tabindex="0" data-word="cabbage" data-meaning="点击或悬浮可翻译">cabbage</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="salt" data-meaning="点击或悬浮可翻译">salt.</span> <span class="word" tabindex="0" data-word="but" data-meaning="点击或悬浮可翻译">But</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="jar" data-meaning="点击或悬浮可翻译">jar</span> <span class="word" tabindex="0" data-word="of" data-meaning="点击或悬浮可翻译">of</span> <span class="word" tabindex="0" data-word="sauerkraut" data-meaning="点击或悬浮可翻译">sauerkraut</span> <span class="word" tabindex="0" data-word="can" data-meaning="点击或悬浮可翻译">can</span> <span class="word" tabindex="0" data-word="stay" data-meaning="点击或悬浮可翻译">stay</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good</span> <span class="word" tabindex="0" data-word="for" data-meaning="点击或悬浮可翻译">for</span> <span class="word" tabindex="0" data-word="many" data-meaning="点击或悬浮可翻译">many</span> <span class="word" tabindex="0" data-word="months" data-meaning="点击或悬浮可翻译">months</span> <span class="word" tabindex="0" data-word="without" data-meaning="点击或悬浮可翻译">without</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="fridge" data-meaning="点击或悬浮可翻译">fridge.</span> <span class="word" tabindex="0" data-word="how" data-meaning="点击或悬浮可翻译">How</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">this</span> <span class="word" tabindex="0" data-word="possible" data-meaning="点击或悬浮可翻译">possible</span>? <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">The</span> <span class="word" tabindex="0" data-word="answer" data-meaning="点击或悬浮可翻译">answer</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="fermentation" data-meaning="点击或悬浮可翻译">fermentation.</span> <span class="word" tabindex="0" data-word="fermentation" data-meaning="点击或悬浮可翻译">Fermentation</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="way" data-meaning="点击或悬浮可翻译">way</span> <span class="word" tabindex="0" data-word="of" data-meaning="点击或悬浮可翻译">of</span> <span class="word" tabindex="0" data-word="using" data-meaning="点击或悬浮可翻译">using</span> <span class="word" tabindex="0" data-word="tiny" data-meaning="点击或悬浮可翻译">tiny</span> <span class="word" tabindex="0" data-word="living" data-meaning="点击或悬浮可翻译">living</span> <span class="word" tabindex="0" data-word="things" data-meaning="点击或悬浮可翻译">things</span>, <span class="word" tabindex="0" data-word="called" data-meaning="点击或悬浮可翻译">called</span> <span class="word" tabindex="0" data-word="bacteria" data-meaning="点击或悬浮可翻译">bacteria</span>, <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="change" data-meaning="点击或悬浮可翻译">change</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food.</span> <span class="word" tabindex="0" data-word="some" data-meaning="点击或悬浮可翻译">Some</span> <span class="word" tabindex="0" data-word="bacteria" data-meaning="点击或悬浮可翻译">bacteria</span> <span class="word" tabindex="0" data-word="are" data-meaning="点击或悬浮可翻译">are</span> <span class="word" tabindex="0" data-word="bad" data-meaning="点击或悬浮可翻译">bad</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="make" data-meaning="点击或悬浮可翻译">make</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food</span> <span class="word" tabindex="0" data-word="go" data-meaning="点击或悬浮可翻译">go</span> <span class="word" tabindex="0" data-word="bad" data-meaning="点击或悬浮可翻译">bad.</span> <span class="word" tabindex="0" data-word="but" data-meaning="点击或悬浮可翻译">But</span> <span class="word" tabindex="0" data-word="some" data-meaning="点击或悬浮可翻译">some</span> <span class="word" tabindex="0" data-word="are" data-meaning="点击或悬浮可翻译">are</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good.</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">In</span> <span class="word" tabindex="0" data-word="sauerkraut" data-meaning="点击或悬浮可翻译">sauerkraut</span>, <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good</span> <span class="word" tabindex="0" data-word="bacteria" data-meaning="点击或悬浮可翻译">bacteria</span> <span class="word" tabindex="0" data-word="do" data-meaning="点击或悬浮可翻译">do</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="work" data-meaning="点击或悬浮可翻译">work.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="turn" data-meaning="点击或悬浮可翻译">turn</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="cabbage" data-meaning="点击或悬浮可翻译">cabbage</span> <span class="word" tabindex="0" data-word="into" data-meaning="点击或悬浮可翻译">into</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="sour" data-meaning="点击或悬浮可翻译">sour</span>, <span class="word" tabindex="0" data-word="tasty" data-meaning="点击或悬浮可翻译">tasty</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="old" data-meaning="点击或悬浮可翻译">old</span> <span class="word" tabindex="0" data-word="method" data-meaning="点击或悬浮可翻译">method</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="used" data-meaning="点击或悬浮可翻译">used</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="many" data-meaning="点击或悬浮可翻译">many</span> <span class="word" tabindex="0" data-word="countries" data-meaning="点击或悬浮可翻译">countries</span>, <span class="word" tabindex="0" data-word="from" data-meaning="点击或悬浮可翻译">from</span> <span class="word" tabindex="0" data-word="germany" data-meaning="点击或悬浮可翻译">Germany</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="china" data-meaning="点击或悬浮可翻译">China.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(0, this)">显示中文翻译</button>
+          <div class="translation" id="translation-0">酸菜是一种简单的食物，只需要卷心菜和盐。但一罐酸菜不用冰箱也能保存好几个月。这怎么可能呢？答案是发酵。发酵是利用叫做细菌的微小生物来改变食物的一种方法。有些细菌是有害的，会让食物变坏，但有些是有益的。在酸菜里，有益的细菌在起作用。它们把卷心菜变成一种酸酸的、好吃的食物。这种古老的方法在很多国家都有使用，从德国到中国。</div>
+        </div>
+      
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="salt" data-meaning="点击或悬浮可翻译">Salt</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="key" data-meaning="点击或悬浮可翻译">key.</span> <span class="word" tabindex="0" data-word="when" data-meaning="点击或悬浮可翻译">When</span> <span class="word" tabindex="0" data-word="you" data-meaning="点击或悬浮可翻译">you</span> <span class="word" tabindex="0" data-word="add" data-meaning="点击或悬浮可翻译">add</span> <span class="word" tabindex="0" data-word="salt" data-meaning="点击或悬浮可翻译">salt</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="cabbage" data-meaning="点击或悬浮可翻译">cabbage</span>, <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">it</span> <span class="word" tabindex="0" data-word="pulls" data-meaning="点击或悬浮可翻译">pulls</span> <span class="word" tabindex="0" data-word="water" data-meaning="点击或悬浮可翻译">water</span> <span class="word" tabindex="0" data-word="out" data-meaning="点击或悬浮可翻译">out</span> <span class="word" tabindex="0" data-word="of" data-meaning="点击或悬浮可翻译">of</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="leaves" data-meaning="点击或悬浮可翻译">leaves.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="makes" data-meaning="点击或悬浮可翻译">makes</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="cabbage" data-meaning="点击或悬浮可翻译">cabbage</span> <span class="word" tabindex="0" data-word="soft" data-meaning="点击或悬浮可翻译">soft</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="wet" data-meaning="点击或悬浮可翻译">wet.</span> <span class="word" tabindex="0" data-word="more" data-meaning="点击或悬浮可翻译">More</span> <span class="word" tabindex="0" data-word="importantly" data-meaning="点击或悬浮可翻译">importantly</span>, <span class="word" tabindex="0" data-word="salt" data-meaning="点击或悬浮可翻译">salt</span> <span class="word" tabindex="0" data-word="stops" data-meaning="点击或悬浮可翻译">stops</span> <span class="word" tabindex="0" data-word="many" data-meaning="点击或悬浮可翻译">many</span> <span class="word" tabindex="0" data-word="bad" data-meaning="点击或悬浮可翻译">bad</span> <span class="word" tabindex="0" data-word="bacteria" data-meaning="点击或悬浮可翻译">bacteria</span> <span class="word" tabindex="0" data-word="from" data-meaning="点击或悬浮可翻译">from</span> <span class="word" tabindex="0" data-word="growing" data-meaning="点击或悬浮可翻译">growing.</span> <span class="word" tabindex="0" data-word="but" data-meaning="点击或悬浮可翻译">But</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good</span> <span class="word" tabindex="0" data-word="bacteria" data-meaning="点击或悬浮可翻译">bacteria</span> <span class="word" tabindex="0" data-word="can" data-meaning="点击或悬浮可翻译">can</span> <span class="word" tabindex="0" data-word="still" data-meaning="点击或悬浮可翻译">still</span> <span class="word" tabindex="0" data-word="live" data-meaning="点击或悬浮可翻译">live</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="salty" data-meaning="点击或悬浮可翻译">salty</span> <span class="word" tabindex="0" data-word="water" data-meaning="点击或悬浮可翻译">water.</span> <span class="word" tabindex="0" data-word="so" data-meaning="点击或悬浮可翻译">So</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="salt" data-meaning="点击或悬浮可翻译">salt</span> <span class="word" tabindex="0" data-word="gives" data-meaning="点击或悬浮可翻译">gives</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good</span> <span class="word" tabindex="0" data-word="bacteria" data-meaning="点击或悬浮可翻译">bacteria</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="safe" data-meaning="点击或悬浮可翻译">safe</span> <span class="word" tabindex="0" data-word="place" data-meaning="点击或悬浮可翻译">place</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="work" data-meaning="点击或悬浮可翻译">work.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="eat" data-meaning="点击或悬浮可翻译">eat</span> <span class="word" tabindex="0" data-word="sugar" data-meaning="点击或悬浮可翻译">sugar</span> <span class="word" tabindex="0" data-word="from" data-meaning="点击或悬浮可翻译">from</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="cabbage" data-meaning="点击或悬浮可翻译">cabbage</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="make" data-meaning="点击或悬浮可翻译">make</span> <span class="word" tabindex="0" data-word="acid" data-meaning="点击或悬浮可翻译">acid.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="acid" data-meaning="点击或悬浮可翻译">acid</span> <span class="word" tabindex="0" data-word="makes" data-meaning="点击或悬浮可翻译">makes</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food</span> <span class="word" tabindex="0" data-word="sour" data-meaning="点击或悬浮可翻译">sour.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="also" data-meaning="点击或悬浮可翻译">also</span> <span class="word" tabindex="0" data-word="protects" data-meaning="点击或悬浮可翻译">protects</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food</span>, <span class="word" tabindex="0" data-word="because" data-meaning="点击或悬浮可翻译">because</span> <span class="word" tabindex="0" data-word="bad" data-meaning="点击或悬浮可翻译">bad</span> <span class="word" tabindex="0" data-word="bacteria" data-meaning="点击或悬浮可翻译">bacteria</span> <span class="word" tabindex="0" data-word="cannot" data-meaning="点击或悬浮可翻译">cannot</span> <span class="word" tabindex="0" data-word="live" data-meaning="点击或悬浮可翻译">live</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="sour" data-meaning="点击或悬浮可翻译">sour</span> <span class="word" tabindex="0" data-word="place" data-meaning="点击或悬浮可翻译">place.</span> <span class="word" tabindex="0" data-word="so" data-meaning="点击或悬浮可翻译">So</span> <span class="word" tabindex="0" data-word="salt" data-meaning="点击或悬浮可翻译">salt</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="acid" data-meaning="点击或悬浮可翻译">acid</span> <span class="word" tabindex="0" data-word="work" data-meaning="点击或悬浮可翻译">work</span> <span class="word" tabindex="0" data-word="together" data-meaning="点击或悬浮可翻译">together</span> <span class="word" tabindex="0" data-word="like" data-meaning="点击或悬浮可翻译">like</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="team" data-meaning="点击或悬浮可翻译">team.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(1, this)">显示中文翻译</button>
+          <div class="translation" id="translation-1">盐是关键。当你把盐加到卷心菜里时，它会把叶子里的水吸出来。这让卷心菜变软变湿。更重要的是，盐能阻止许多有害细菌生长。但有益的细菌仍然能在盐水里生存。所以盐给有益的细菌提供了一个安全的工作场所。它们吃卷心菜里的糖，产生酸。这种酸让食物变酸，也保护了食物，因为有害细菌无法在酸性的环境里生存。所以盐和酸像团队一样一起合作。</div>
+        </div>
+      
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="why" data-meaning="点击或悬浮可翻译">why</span> <span class="word" tabindex="0" data-word="sauerkraut" data-meaning="点击或悬浮可翻译">sauerkraut</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good</span> <span class="word" tabindex="0" data-word="example" data-meaning="点击或悬浮可翻译">example</span> <span class="word" tabindex="0" data-word="of" data-meaning="点击或悬浮可翻译">of</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food</span> <span class="word" tabindex="0" data-word="culture" data-meaning="点击或悬浮可翻译">culture.</span> <span class="word" tabindex="0" data-word="long" data-meaning="点击或悬浮可翻译">Long</span> <span class="word" tabindex="0" data-word="ago" data-meaning="点击或悬浮可翻译">ago</span>, <span class="word" tabindex="0" data-word="people" data-meaning="点击或悬浮可翻译">people</span> <span class="word" tabindex="0" data-word="did" data-meaning="点击或悬浮可翻译">did</span> <span class="word" tabindex="0" data-word="not" data-meaning="点击或悬浮可翻译">not</span> <span class="word" tabindex="0" data-word="have" data-meaning="点击或悬浮可翻译">have</span> <span class="word" tabindex="0" data-word="fridges" data-meaning="点击或悬浮可翻译">fridges.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="needed" data-meaning="点击或悬浮可翻译">needed</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="keep" data-meaning="点击或悬浮可翻译">keep</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food</span> <span class="word" tabindex="0" data-word="for" data-meaning="点击或悬浮可翻译">for</span> <span class="word" tabindex="0" data-word="winter" data-meaning="点击或悬浮可翻译">winter.</span> <span class="word" tabindex="0" data-word="fermentation" data-meaning="点击或悬浮可翻译">Fermentation</span> <span class="word" tabindex="0" data-word="was" data-meaning="点击或悬浮可翻译">was</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="clever" data-meaning="点击或悬浮可翻译">clever</span> <span class="word" tabindex="0" data-word="answer" data-meaning="点击或悬浮可翻译">answer.</span> <span class="word" tabindex="0" data-word="today" data-meaning="点击或悬浮可翻译">Today</span>, <span class="word" tabindex="0" data-word="we" data-meaning="点击或悬浮可翻译">we</span> <span class="word" tabindex="0" data-word="still" data-meaning="点击或悬浮可翻译">still</span> <span class="word" tabindex="0" data-word="eat" data-meaning="点击或悬浮可翻译">eat</span> <span class="word" tabindex="0" data-word="fermented" data-meaning="点击或悬浮可翻译">fermented</span> <span class="word" tabindex="0" data-word="foods" data-meaning="点击或悬浮可翻译">foods</span> <span class="word" tabindex="0" data-word="like" data-meaning="点击或悬浮可翻译">like</span> <span class="word" tabindex="0" data-word="sauerkraut" data-meaning="点击或悬浮可翻译">sauerkraut</span>, <span class="word" tabindex="0" data-word="kimchi" data-meaning="点击或悬浮可翻译">kimchi</span>, <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="yogurt" data-meaning="点击或悬浮可翻译">yogurt.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="taste" data-meaning="点击或悬浮可翻译">taste</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good</span>, <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">they</span> <span class="word" tabindex="0" data-word="are" data-meaning="点击或悬浮可翻译">are</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good</span> <span class="word" tabindex="0" data-word="for" data-meaning="点击或悬浮可翻译">for</span> <span class="word" tabindex="0" data-word="us" data-meaning="点击或悬浮可翻译">us</span> <span class="word" tabindex="0" data-word="too" data-meaning="点击或悬浮可翻译">too.</span> <span class="word" tabindex="0" data-word="some" data-meaning="点击或悬浮可翻译">Some</span> <span class="word" tabindex="0" data-word="of" data-meaning="点击或悬浮可翻译">of</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="good" data-meaning="点击或悬浮可翻译">good</span> <span class="word" tabindex="0" data-word="bacteria" data-meaning="点击或悬浮可翻译">bacteria</span> <span class="word" tabindex="0" data-word="may" data-meaning="点击或悬浮可翻译">may</span> <span class="word" tabindex="0" data-word="even" data-meaning="点击或悬浮可翻译">even</span> <span class="word" tabindex="0" data-word="help" data-meaning="点击或悬浮可翻译">help</span> <span class="word" tabindex="0" data-word="our" data-meaning="点击或悬浮可翻译">our</span> <span class="word" tabindex="0" data-word="stomach" data-meaning="点击或悬浮可翻译">stomach.</span> <span class="word" tabindex="0" data-word="so" data-meaning="点击或悬浮可翻译">So</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="next" data-meaning="点击或悬浮可翻译">next</span> <span class="word" tabindex="0" data-word="time" data-meaning="点击或悬浮可翻译">time</span> <span class="word" tabindex="0" data-word="you" data-meaning="点击或悬浮可翻译">you</span> <span class="word" tabindex="0" data-word="eat" data-meaning="点击或悬浮可翻译">eat</span> <span class="word" tabindex="0" data-word="something" data-meaning="点击或悬浮可翻译">something</span> <span class="word" tabindex="0" data-word="sour" data-meaning="点击或悬浮可翻译">sour</span>, <span class="word" tabindex="0" data-word="think" data-meaning="点击或悬浮可翻译">think</span> <span class="word" tabindex="0" data-word="about" data-meaning="点击或悬浮可翻译">about</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="tiny" data-meaning="点击或悬浮可翻译">tiny</span> <span class="word" tabindex="0" data-word="workers" data-meaning="点击或悬浮可翻译">workers</span> <span class="word" tabindex="0" data-word="inside" data-meaning="点击或悬浮可翻译">inside.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="are" data-meaning="点击或悬浮可翻译">are</span> <span class="word" tabindex="0" data-word="keeping" data-meaning="点击或悬浮可翻译">keeping</span> <span class="word" tabindex="0" data-word="your" data-meaning="点击或悬浮可翻译">your</span> <span class="word" tabindex="0" data-word="food" data-meaning="点击或悬浮可翻译">food</span> <span class="word" tabindex="0" data-word="safe" data-meaning="点击或悬浮可翻译">safe</span>, <span class="word" tabindex="0" data-word="one" data-meaning="点击或悬浮可翻译">one</span> <span class="word" tabindex="0" data-word="small" data-meaning="点击或悬浮可翻译">small</span> <span class="word" tabindex="0" data-word="bite" data-meaning="点击或悬浮可翻译">bite</span> <span class="word" tabindex="0" data-word="at" data-meaning="点击或悬浮可翻译">at</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="time" data-meaning="点击或悬浮可翻译">time.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(2, this)">显示中文翻译</button>
+          <div class="translation" id="translation-2">这就是为什么酸菜是饮食文化的一个好例子。很久以前，人们没有冰箱。他们需要为冬天保存食物。发酵是一个聪明的答案。今天，我们仍然吃酸菜、泡菜和酸奶这样的发酵食品。它们味道好，对我们也有好处。一些有益的细菌甚至可能对我们的肠胃有帮助。所以下次你吃到酸的东西时，想想里面那些微小的“工人”。它们正在保护你的食物安全，一口一口地守护着。</div>
+        </div>
+      </section>
+        <p class="footer">
+          AI-generated lesson for daily English reading.
+          <br>Word translation on hover or tap uses the MyMemory public translation API.
+          <br>Site: <a href="https://ccandzy.github.io/daily-english/">https://ccandzy.github.io/daily-english/</a>
+        </p>
+      </main>
+
+      <aside class="sidebar">
+        <div class="side-section">
+          <span class="label">Phrases</span>
+          <h2>Short Phrases</h2>
+          <ul><li><strong>go bad</strong>: 变坏，变质</li><li><strong>pull water out of</strong>: 把水从……中吸出来</li><li><strong>work together like a team</strong>: 像团队一样合作</li><li><strong>be good for</strong>: 对……有好处</li><li><strong>one small bite at a time</strong>: 一口一口地（逐步地）</li></ul>
+        </div>
+
+        <div class="side-section">
+          <span class="label">Hard Words</span>
+          <h2>Difficult Words</h2>
+          <ul><li><strong>fermentation</strong>: 发酵</li><li><strong>bacteria</strong>: 细菌</li><li><strong>acid</strong>: 酸；酸性的物质</li><li><strong>protect</strong>: 保护</li><li><strong>stomach</strong>: 胃，肠胃</li></ul>
+        </div>
+
+        <div class="side-section">
+          <span class="label">Common Words</span>
+          <h2>Useful Words</h2>
+          <ul><li><strong>salt</strong>: 盐</li><li><strong>cabbage</strong>: 卷心菜，白菜</li><li><strong>sour</strong>: 酸的</li><li><strong>fridge</strong>: 冰箱</li><li><strong>winter</strong>: 冬天</li></ul>
+        </div>
+        <section class="side-section" aria-label="语法小课堂">
+    <span class="label">Grammar</span>
+    <h2>语法小课堂</h2>
+    
+    <details class="grammar-card">
+      <summary>一般现在时（描述事实与普遍规律）</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>Salt is the key.</p>
+      <p><strong>结构：</strong>主语 + be动词 + 名词/形容词</p>
+      <p><strong>说明：</strong>一般现在时用来陈述事实、真理或习惯。这里用来说明“盐是关键”这一普遍事实，句子简短有力。</p>
+      <p><strong>仿写：</strong>Water is important for life.</p>
+      <p>水对生命很重要。</p>
+    </details>
+    <details class="grammar-card">
+      <summary>情态动词 can 表示能力</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>But the good bacteria can still live in salty water.</p>
+      <p><strong>结构：</strong>主语 + can + 动词原形</p>
+      <p><strong>说明：</strong>can 表示“能够、可以”，后面接动词原形。这里说明有益细菌在盐水里仍然能够生存。</p>
+      <p><strong>仿写：</strong>Birds can fly high in the sky.</p>
+      <p>鸟儿能在天空中飞得很高。</p>
+    </details>
+    <details class="grammar-card">
+      <summary>一般过去时（描述过去的情况）</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>Long ago, people did not have fridges.</p>
+      <p><strong>结构：</strong>主语 + did not + 动词原形</p>
+      <p><strong>说明：</strong>一般过去时的否定句用 did not（didn&#39;t）加动词原形，用来描述过去没有发生的事情。这里说明很久以前人们没有冰箱。</p>
+      <p><strong>仿写：</strong>Last year, we did not have a car.</p>
+      <p>去年我们没有汽车。</p>
+    </details>
+  </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const translationCache = new Map();
+    const words = Array.from(document.querySelectorAll(".word"));
+
+    for (const word of words) {
+      word.addEventListener("mouseenter", () => {
+        loadTranslation(word);
+      });
+
+      word.addEventListener("focus", () => {
+        loadTranslation(word);
+      });
+
+      word.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const willOpen = !word.classList.contains("is-open");
+        closeWordTooltips();
+        if (willOpen) {
+          word.classList.add("is-open");
+          loadTranslation(word);
+        }
+      });
+    }
+
+    document.addEventListener("click", () => {
+      closeWordTooltips();
+    });
+
+    function closeWordTooltips() {
+      for (const word of words) {
+        word.classList.remove("is-open");
+      }
+    }
+
+    async function loadTranslation(word) {
+      const key = word.dataset.word || normalizeWord(word.textContent || "");
+      if (!key) {
+        word.dataset.meaning = "暂无翻译";
+        return;
+      }
+
+      if (translationCache.has(key)) {
+        word.dataset.meaning = translationCache.get(key);
+        return;
+      }
+
+      word.dataset.meaning = "翻译中...";
+
+      try {
+        const params = new URLSearchParams({
+          q: key,
+          langpair: "en|zh-CN",
+          mt: "1"
+        });
+        const response = await fetch("https://api.mymemory.translated.net/get?" + params.toString());
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        const translated =
+          data?.responseData?.translatedText ||
+          data?.matches?.find((item) => item?.translation)?.translation ||
+          "";
+
+        const clean = normalizeTranslation(translated, key);
+        const finalMeaning = clean || "暂无翻译";
+        translationCache.set(key, finalMeaning);
+        word.dataset.meaning = finalMeaning;
+      } catch (error) {
+        const fallback = localFallback(key);
+        const finalMeaning = fallback || "翻译失败，请稍后再试";
+        translationCache.set(key, finalMeaning);
+        word.dataset.meaning = finalMeaning;
+      }
+    }
+
+    function normalizeWord(value) {
+      return String(value).toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+    }
+
+    function normalizeTranslation(value, sourceWord) {
+      const text = String(value || "").trim();
+      if (!text) {
+        return "";
+      }
+
+      const lowered = text.toLowerCase();
+      if (lowered === String(sourceWord).toLowerCase()) {
+        return "";
+      }
+
+      return text.replace(/^zh-cn\|/i, "").trim();
+    }
+
+    function localFallback(word) {
+      const fallback = {
+        a: "一个",
+        an: "一个",
+        and: "和",
+        are: "是",
+        in: "在……里",
+        is: "是",
+        of: "……的",
+        on: "在……上",
+        the: "这；这个",
+        to: "到；去；用于不定式"
+      };
+      return fallback[word] || "";
+    }
+
+    function toggleTranslation(index, button) {
+      const el = document.getElementById("translation-" + index);
+      const isOpen = el.classList.toggle("show");
+      button.textContent = isOpen ? "隐藏中文翻译" : "显示中文翻译";
+    }
+  </script>
+</body>
+</html>
