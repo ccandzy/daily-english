@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Pencil: A Small Invention with a Long History</title>
+  <style>
+    :root {
+      --bg-a: #f4efe7;
+      --bg-b: #dcecf2;
+      --paper: #fffdf8;
+      --sidebar: #edf6fb;
+      --ink: #22363c;
+      --muted: #64777c;
+      --accent: #11765f;
+      --accent-deep: #0b5948;
+      --line: #cad9dd;
+      --hover: #d8f4ec;
+      --tooltip: #17353a;
+      --soft: #edf9f4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.55), transparent 28%),
+        linear-gradient(145deg, var(--bg-a) 0%, var(--bg-b) 100%);
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 28px auto;
+      padding: 18px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(280px, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card,
+    .sidebar {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 38px rgba(32, 67, 75, 0.08);
+    }
+
+    .card {
+      background: var(--paper);
+      padding: 30px;
+    }
+
+    .sidebar {
+      background: var(--sidebar);
+      padding: 22px;
+      position: sticky;
+      top: 18px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 45px);
+      line-height: 1.12;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .meta {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tip {
+      margin: 0 0 24px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      background: var(--soft);
+      color: #28544b;
+    }
+
+    .article-block {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .article-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .article-block p {
+      margin: 0 0 12px;
+      font-size: 21px;
+    }
+
+    .toggle-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--accent);
+      color: #f7fffd;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-deep);
+    }
+
+    .translation {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f3fcf8;
+      color: #355556;
+      font-size: 16px;
+    }
+
+    .translation.show {
+      display: block;
+    }
+
+    .word {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+      border-radius: 5px;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+
+    .word:hover {
+      background: var(--hover);
+    }
+
+    .word:hover::after,
+    .word:active::after,
+    .word:focus-visible::after,
+    .word.is-open::after {
+      content: attr(data-meaning);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      min-width: 64px;
+      max-width: 180px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--tooltip);
+      color: #f4fdfd;
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+      z-index: 2;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(17, 118, 95, 0.12);
+      color: var(--accent-deep);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .side-section {
+      margin-bottom: 22px;
+    }
+
+    .side-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .side-section ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .side-section li {
+      margin-bottom: 10px;
+      color: #304248;
+      font-size: 15px;
+    }
+
+    .grammar-card {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .grammar-card summary { cursor: pointer; color: var(--accent-deep); }
+    .grammar-card p { margin: 10px 0 0; font-size: 15px; }
+    .grammar-sentence { color: var(--ink); }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: var(--accent-deep);
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        margin: 14px auto;
+        padding: 10px;
+      }
+
+      .card,
+      .sidebar {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .article-block p {
+        font-size: 18px;
+      }
+
+      .word:hover::after,
+      .word:active::after,
+      .word:focus-visible::after,
+      .word.is-open::after {
+        left: 0;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="layout">
+      <main class="card">
+        <h1>The Pencil: A Small Invention with a Long History</h1>
+        <p class="meta">Date: 2026-12-18 | Level: B1 (target) | Topic: the history of everyday inventions — how the pencil became cheap, simple, and everywhere</p>
+        <p class="tip">读的时候注意作者怎样用“先有问题，再有办法”的顺序讲发明故事，这样更容易记住内容。</p>
+        <section id="article">
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="today" data-meaning="点击或悬浮可翻译">Today</span>, <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="pencil" data-meaning="点击或悬浮可翻译">pencil</span> <span class="word" tabindex="0" data-word="costs" data-meaning="点击或悬浮可翻译">costs</span> <span class="word" tabindex="0" data-word="very" data-meaning="点击或悬浮可翻译">very</span> <span class="word" tabindex="0" data-word="little" data-meaning="点击或悬浮可翻译">little.</span> <span class="word" tabindex="0" data-word="you" data-meaning="点击或悬浮可翻译">You</span> <span class="word" tabindex="0" data-word="can" data-meaning="点击或悬浮可翻译">can</span> <span class="word" tabindex="0" data-word="buy" data-meaning="点击或悬浮可翻译">buy</span> <span class="word" tabindex="0" data-word="one" data-meaning="点击或悬浮可翻译">one</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="any" data-meaning="点击或悬浮可翻译">any</span> <span class="word" tabindex="0" data-word="shop" data-meaning="点击或悬浮可翻译">shop.</span> <span class="word" tabindex="0" data-word="but" data-meaning="点击或悬浮可翻译">But</span> <span class="word" tabindex="0" data-word="long" data-meaning="点击或悬浮可翻译">long</span> <span class="word" tabindex="0" data-word="ago" data-meaning="点击或悬浮可翻译">ago</span>, <span class="word" tabindex="0" data-word="people" data-meaning="点击或悬浮可翻译">people</span> <span class="word" tabindex="0" data-word="wrote" data-meaning="点击或悬浮可翻译">wrote</span> <span class="word" tabindex="0" data-word="with" data-meaning="点击或悬浮可翻译">with</span> <span class="word" tabindex="0" data-word="pens" data-meaning="点击或悬浮可翻译">pens</span> <span class="word" tabindex="0" data-word="made" data-meaning="点击或悬浮可翻译">made</span> <span class="word" tabindex="0" data-word="from" data-meaning="点击或悬浮可翻译">from</span> <span class="word" tabindex="0" data-word="bird" data-meaning="点击或悬浮可翻译">bird</span> <span class="word" tabindex="0" data-word="feathers" data-meaning="点击或悬浮可翻译">feathers.</span> <span class="word" tabindex="0" data-word="these" data-meaning="点击或悬浮可翻译">These</span> <span class="word" tabindex="0" data-word="pens" data-meaning="点击或悬浮可翻译">pens</span> <span class="word" tabindex="0" data-word="were" data-meaning="点击或悬浮可翻译">were</span> <span class="word" tabindex="0" data-word="messy" data-meaning="点击或悬浮可翻译">messy.</span> <span class="word" tabindex="0" data-word="they" data-meaning="点击或悬浮可翻译">They</span> <span class="word" tabindex="0" data-word="needed" data-meaning="点击或悬浮可翻译">needed</span> <span class="word" tabindex="0" data-word="ink" data-meaning="点击或悬浮可翻译">ink</span>, <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="ink" data-meaning="点击或悬浮可翻译">ink</span> <span class="word" tabindex="0" data-word="often" data-meaning="点击或悬浮可翻译">often</span> <span class="word" tabindex="0" data-word="spilled" data-meaning="点击或悬浮可翻译">spilled.</span> <span class="word" tabindex="0" data-word="writers" data-meaning="点击或悬浮可翻译">Writers</span> <span class="word" tabindex="0" data-word="wanted" data-meaning="点击或悬浮可翻译">wanted</span> <span class="word" tabindex="0" data-word="something" data-meaning="点击或悬浮可翻译">something</span> <span class="word" tabindex="0" data-word="simpler" data-meaning="点击或悬浮可翻译">simpler.</span> <span class="word" tabindex="0" data-word="then" data-meaning="点击或悬浮可翻译">Then</span>, <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="1500s" data-meaning="点击或悬浮可翻译">1500s</span>, <span class="word" tabindex="0" data-word="people" data-meaning="点击或悬浮可翻译">people</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="england" data-meaning="点击或悬浮可翻译">England</span> <span class="word" tabindex="0" data-word="found" data-meaning="点击或悬浮可翻译">found</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="soft" data-meaning="点击或悬浮可翻译">soft</span> <span class="word" tabindex="0" data-word="black" data-meaning="点击或悬浮可翻译">black</span> <span class="word" tabindex="0" data-word="rock" data-meaning="点击或悬浮可翻译">rock</span> <span class="word" tabindex="0" data-word="called" data-meaning="点击或悬浮可翻译">called</span> <span class="word" tabindex="0" data-word="graphite" data-meaning="点击或悬浮可翻译">graphite.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="left" data-meaning="点击或悬浮可翻译">left</span> <span class="word" tabindex="0" data-word="dark" data-meaning="点击或悬浮可翻译">dark</span> <span class="word" tabindex="0" data-word="marks" data-meaning="点击或悬浮可翻译">marks</span> <span class="word" tabindex="0" data-word="on" data-meaning="点击或悬浮可翻译">on</span> <span class="word" tabindex="0" data-word="paper" data-meaning="点击或悬浮可翻译">paper.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="was" data-meaning="点击或悬浮可翻译">was</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="big" data-meaning="点击或悬浮可翻译">big</span> <span class="word" tabindex="0" data-word="step" data-meaning="点击或悬浮可翻译">step</span> <span class="word" tabindex="0" data-word="forward" data-meaning="点击或悬浮可翻译">forward.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(0, this)">显示中文翻译</button>
+          <div class="translation" id="translation-0">今天，一支铅笔很便宜。你在任何商店都能买到。但很久以前，人们用鸟的羽毛做的笔写字。这些笔很麻烦。它们需要墨水，而墨水经常洒出来。写东西的人想要更简单的东西。后来，在16世纪，英国的人们发现了一种叫石墨的软黑色石头。它能在纸上留下黑色的痕迹。这是向前迈出的一大步。</div>
+        </div>
+      
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="however" data-meaning="点击或悬浮可翻译">However</span>, <span class="word" tabindex="0" data-word="graphite" data-meaning="点击或悬浮可翻译">graphite</span> <span class="word" tabindex="0" data-word="had" data-meaning="点击或悬浮可翻译">had</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="problem" data-meaning="点击或悬浮可翻译">problem.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="was" data-meaning="点击或悬浮可翻译">was</span> <span class="word" tabindex="0" data-word="soft" data-meaning="点击或悬浮可翻译">soft</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="broke" data-meaning="点击或悬浮可翻译">broke</span> <span class="word" tabindex="0" data-word="easily" data-meaning="点击或悬浮可翻译">easily.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="also" data-meaning="点击或悬浮可翻译">also</span> <span class="word" tabindex="0" data-word="made" data-meaning="点击或悬浮可翻译">made</span> <span class="word" tabindex="0" data-word="people&#39;s" data-meaning="点击或悬浮可翻译">people&#39;s</span> <span class="word" tabindex="0" data-word="hands" data-meaning="点击或悬浮可翻译">hands</span> <span class="word" tabindex="0" data-word="dirty" data-meaning="点击或悬浮可翻译">dirty.</span> <span class="word" tabindex="0" data-word="so" data-meaning="点击或悬浮可翻译">So</span> <span class="word" tabindex="0" data-word="people" data-meaning="点击或悬浮可翻译">people</span> <span class="word" tabindex="0" data-word="wrapped" data-meaning="点击或悬浮可翻译">wrapped</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="graphite" data-meaning="点击或悬浮可翻译">graphite</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="string" data-meaning="点击或悬浮可翻译">string</span> <span class="word" tabindex="0" data-word="or" data-meaning="点击或悬浮可翻译">or</span> <span class="word" tabindex="0" data-word="wood" data-meaning="点击或悬浮可翻译">wood</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="hold" data-meaning="点击或悬浮可翻译">hold</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">it.</span> <span class="word" tabindex="0" data-word="later" data-meaning="点击或悬浮可翻译">Later</span>, <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="man" data-meaning="点击或悬浮可翻译">man</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="italy" data-meaning="点击或悬浮可翻译">Italy</span> <span class="word" tabindex="0" data-word="made" data-meaning="点击或悬浮可翻译">made</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="wooden" data-meaning="点击或悬浮可翻译">wooden</span> <span class="word" tabindex="0" data-word="holder" data-meaning="点击或悬浮可翻译">holder</span> <span class="word" tabindex="0" data-word="for" data-meaning="点击或悬浮可翻译">for</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">it.</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">In</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="1790s" data-meaning="点击或悬浮可翻译">1790s</span>, <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="french" data-meaning="点击或悬浮可翻译">French</span> <span class="word" tabindex="0" data-word="man" data-meaning="点击或悬浮可翻译">man</span> <span class="word" tabindex="0" data-word="mixed" data-meaning="点击或悬浮可翻译">mixed</span> <span class="word" tabindex="0" data-word="graphite" data-meaning="点击或悬浮可翻译">graphite</span> <span class="word" tabindex="0" data-word="powder" data-meaning="点击或悬浮可翻译">powder</span> <span class="word" tabindex="0" data-word="with" data-meaning="点击或悬浮可翻译">with</span> <span class="word" tabindex="0" data-word="clay" data-meaning="点击或悬浮可翻译">clay</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="baked" data-meaning="点击或悬浮可翻译">baked</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">it.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="made" data-meaning="点击或悬浮可翻译">made</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> &quot;<span class="word" tabindex="0" data-word="lead" data-meaning="点击或悬浮可翻译">lead</span>&quot; <span class="word" tabindex="0" data-word="stronger" data-meaning="点击或悬浮可翻译">stronger.</span> <span class="word" tabindex="0" data-word="now" data-meaning="点击或悬浮可翻译">Now</span> <span class="word" tabindex="0" data-word="pencils" data-meaning="点击或悬浮可翻译">pencils</span> <span class="word" tabindex="0" data-word="could" data-meaning="点击或悬浮可翻译">could</span> <span class="word" tabindex="0" data-word="be" data-meaning="点击或悬浮可翻译">be</span> <span class="word" tabindex="0" data-word="made" data-meaning="点击或悬浮可翻译">made</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="many" data-meaning="点击或悬浮可翻译">many</span> <span class="word" tabindex="0" data-word="shapes" data-meaning="点击或悬浮可翻译">shapes</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="sizes" data-meaning="点击或悬浮可翻译">sizes.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(1, this)">显示中文翻译</button>
+          <div class="translation" id="translation-1">然而，石墨有一个问题。它很软，容易断。它还会把人们的手弄脏。所以人们用绳子或木头把石墨包起来，好拿住它。后来，意大利的一个男人为它做了一个木头套。在18世纪90年代，一个法国男人把石墨粉和黏土混合在一起，然后烘烤。这让“笔芯”变得更结实。现在铅笔可以做成很多形状和大小。</div>
+        </div>
+      
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">The</span> <span class="word" tabindex="0" data-word="last" data-meaning="点击或悬浮可翻译">last</span> <span class="word" tabindex="0" data-word="step" data-meaning="点击或悬浮可翻译">step</span> <span class="word" tabindex="0" data-word="was" data-meaning="点击或悬浮可翻译">was</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="eraser" data-meaning="点击或悬浮可翻译">eraser</span> <span class="word" tabindex="0" data-word="on" data-meaning="点击或悬浮可翻译">on</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="end" data-meaning="点击或悬浮可翻译">end.</span> <span class="word" tabindex="0" data-word="before" data-meaning="点击或悬浮可翻译">Before</span> <span class="word" tabindex="0" data-word="that" data-meaning="点击或悬浮可翻译">that</span>, <span class="word" tabindex="0" data-word="people" data-meaning="点击或悬浮可翻译">people</span> <span class="word" tabindex="0" data-word="rubbed" data-meaning="点击或悬浮可翻译">rubbed</span> <span class="word" tabindex="0" data-word="out" data-meaning="点击或悬浮可翻译">out</span> <span class="word" tabindex="0" data-word="mistakes" data-meaning="点击或悬浮可翻译">mistakes</span> <span class="word" tabindex="0" data-word="with" data-meaning="点击或悬浮可翻译">with</span> <span class="word" tabindex="0" data-word="bread" data-meaning="点击或悬浮可翻译">bread</span> <span class="word" tabindex="0" data-word="or" data-meaning="点击或悬浮可翻译">or</span> <span class="word" tabindex="0" data-word="rubber" data-meaning="点击或悬浮可翻译">rubber.</span> <span class="word" tabindex="0" data-word="then" data-meaning="点击或悬浮可翻译">Then</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="factory" data-meaning="点击或悬浮可翻译">factory</span> <span class="word" tabindex="0" data-word="put" data-meaning="点击或悬浮可翻译">put</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="small" data-meaning="点击或悬浮可翻译">small</span> <span class="word" tabindex="0" data-word="rubber" data-meaning="点击或悬浮可翻译">rubber</span> <span class="word" tabindex="0" data-word="on" data-meaning="点击或悬浮可翻译">on</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="pencil&#39;s" data-meaning="点击或悬浮可翻译">pencil&#39;s</span> <span class="word" tabindex="0" data-word="end" data-meaning="点击或悬浮可翻译">end.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="small" data-meaning="点击或悬浮可翻译">small</span> <span class="word" tabindex="0" data-word="change" data-meaning="点击或悬浮可翻译">change</span> <span class="word" tabindex="0" data-word="made" data-meaning="点击或悬浮可翻译">made</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="pencil" data-meaning="点击或悬浮可翻译">pencil</span> <span class="word" tabindex="0" data-word="perfect" data-meaning="点击或悬浮可翻译">perfect</span> <span class="word" tabindex="0" data-word="for" data-meaning="点击或悬浮可翻译">for</span> <span class="word" tabindex="0" data-word="school" data-meaning="点击或悬浮可翻译">school</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="office" data-meaning="点击或悬浮可翻译">office</span> <span class="word" tabindex="0" data-word="work" data-meaning="点击或悬浮可翻译">work.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="was" data-meaning="点击或悬浮可翻译">was</span> <span class="word" tabindex="0" data-word="cheap" data-meaning="点击或悬浮可翻译">cheap</span>, <span class="word" tabindex="0" data-word="easy" data-meaning="点击或悬浮可翻译">easy</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="carry" data-meaning="点击或悬浮可翻译">carry</span>, <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="easy" data-meaning="点击或悬浮可翻译">easy</span> <span class="word" tabindex="0" data-word="to" data-meaning="点击或悬浮可翻译">to</span> <span class="word" tabindex="0" data-word="fix" data-meaning="点击或悬浮可翻译">fix.</span> <span class="word" tabindex="0" data-word="that" data-meaning="点击或悬浮可翻译">That</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="why" data-meaning="点击或悬浮可翻译">why</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">this</span> <span class="word" tabindex="0" data-word="simple" data-meaning="点击或悬浮可翻译">simple</span> <span class="word" tabindex="0" data-word="tool" data-meaning="点击或悬浮可翻译">tool</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="still" data-meaning="点击或悬浮可翻译">still</span> <span class="word" tabindex="0" data-word="with" data-meaning="点击或悬浮可翻译">with</span> <span class="word" tabindex="0" data-word="us" data-meaning="点击或悬浮可翻译">us</span> <span class="word" tabindex="0" data-word="today" data-meaning="点击或悬浮可翻译">today.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(2, this)">显示中文翻译</button>
+          <div class="translation" id="translation-2">最后一步是笔尾的橡皮。在那之前，人们用面包或橡胶擦掉错误。后来，一家工厂在铅笔的尾部装了一小块橡胶。这个小小的改变让铅笔非常适合学校和工作。它便宜、好携带，也容易修改。这就是为什么这个简单的工具今天仍然陪伴着我们。</div>
+        </div>
+      </section>
+        <p class="footer">
+          AI-generated lesson for daily English reading.
+          <br>Word translation on hover or tap uses the MyMemory public translation API.
+          <br>Site: <a href="https://ccandzy.github.io/daily-english/">https://ccandzy.github.io/daily-english/</a>
+        </p>
+      </main>
+
+      <aside class="sidebar">
+        <div class="side-section">
+          <span class="label">Phrases</span>
+          <h2>Short Phrases</h2>
+          <ul><li><strong>a big step forward</strong>: 向前迈出的一大步</li><li><strong>break easily</strong>: 容易断</li><li><strong>make people&#39;s hands dirty</strong>: 把人们的手弄脏</li><li><strong>rubbed out mistakes</strong>: 擦掉错误</li><li><strong>still with us today</strong>: 今天仍然存在</li></ul>
+        </div>
+
+        <div class="side-section">
+          <span class="label">Hard Words</span>
+          <h2>Difficult Words</h2>
+          <ul><li><strong>graphite</strong>: 石墨</li><li><strong>feather</strong>: 羽毛</li><li><strong>spill</strong>: 洒出</li><li><strong>clay</strong>: 黏土</li><li><strong>eraser</strong>: 橡皮</li></ul>
+        </div>
+
+        <div class="side-section">
+          <span class="label">Common Words</span>
+          <h2>Useful Words</h2>
+          <ul><li><strong>cheap</strong>: 便宜的</li><li><strong>simple</strong>: 简单的</li><li><strong>soft</strong>: 软的</li><li><strong>wood</strong>: 木头</li><li><strong>mistake</strong>: 错误</li></ul>
+        </div>
+        <section class="side-section" aria-label="语法小课堂">
+    <span class="label">Grammar</span>
+    <h2>语法小课堂</h2>
+    
+    <details class="grammar-card">
+      <summary>一般过去时</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>Then, in the 1500s, people in England found a soft black rock called graphite.</p>
+      <p><strong>结构：</strong>主语 + 动词过去式 + 宾语</p>
+      <p><strong>说明：</strong>用来讲过去发生的事。故事和历史里常用这种时态。</p>
+      <p><strong>仿写：</strong>Last year, my family visited a small museum.</p>
+      <p>去年，我们一家人参观了一个小博物馆。</p>
+    </details>
+    <details class="grammar-card">
+      <summary>被动语态（一般过去时）</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>Now pencils could be made in many shapes and sizes.</p>
+      <p><strong>结构：</strong>主语 + could be + 过去分词</p>
+      <p><strong>说明：</strong>强调“被做出来”，不强调是谁做的。讲产品怎么制造时很常用。</p>
+      <p><strong>仿写：</strong>These shoes are made in a small factory.</p>
+      <p>这些鞋是在一家小工厂里做的。</p>
+    </details>
+    <details class="grammar-card">
+      <summary>形容词 + to do（表示“做某事很容易/很难”）</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>It was cheap, easy to carry, and easy to fix.</p>
+      <p><strong>结构：</strong>主语 + be + 形容词 + to + 动词原形</p>
+      <p><strong>说明：</strong>用来说某件事做起来怎么样，比如 easy to carry 就是“好携带”。</p>
+      <p><strong>仿写：</strong>This bag is light and easy to carry.</p>
+      <p>这个包很轻，很好携带。</p>
+    </details>
+  </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const translationCache = new Map();
+    const words = Array.from(document.querySelectorAll(".word"));
+
+    for (const word of words) {
+      word.addEventListener("mouseenter", () => {
+        loadTranslation(word);
+      });
+
+      word.addEventListener("focus", () => {
+        loadTranslation(word);
+      });
+
+      word.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const willOpen = !word.classList.contains("is-open");
+        closeWordTooltips();
+        if (willOpen) {
+          word.classList.add("is-open");
+          loadTranslation(word);
+        }
+      });
+    }
+
+    document.addEventListener("click", () => {
+      closeWordTooltips();
+    });
+
+    function closeWordTooltips() {
+      for (const word of words) {
+        word.classList.remove("is-open");
+      }
+    }
+
+    async function loadTranslation(word) {
+      const key = word.dataset.word || normalizeWord(word.textContent || "");
+      if (!key) {
+        word.dataset.meaning = "暂无翻译";
+        return;
+      }
+
+      if (translationCache.has(key)) {
+        word.dataset.meaning = translationCache.get(key);
+        return;
+      }
+
+      word.dataset.meaning = "翻译中...";
+
+      try {
+        const params = new URLSearchParams({
+          q: key,
+          langpair: "en|zh-CN",
+          mt: "1"
+        });
+        const response = await fetch("https://api.mymemory.translated.net/get?" + params.toString());
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        const translated =
+          data?.responseData?.translatedText ||
+          data?.matches?.find((item) => item?.translation)?.translation ||
+          "";
+
+        const clean = normalizeTranslation(translated, key);
+        const finalMeaning = clean || "暂无翻译";
+        translationCache.set(key, finalMeaning);
+        word.dataset.meaning = finalMeaning;
+      } catch (error) {
+        const fallback = localFallback(key);
+        const finalMeaning = fallback || "翻译失败，请稍后再试";
+        translationCache.set(key, finalMeaning);
+        word.dataset.meaning = finalMeaning;
+      }
+    }
+
+    function normalizeWord(value) {
+      return String(value).toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+    }
+
+    function normalizeTranslation(value, sourceWord) {
+      const text = String(value || "").trim();
+      if (!text) {
+        return "";
+      }
+
+      const lowered = text.toLowerCase();
+      if (lowered === String(sourceWord).toLowerCase()) {
+        return "";
+      }
+
+      return text.replace(/^zh-cn\|/i, "").trim();
+    }
+
+    function localFallback(word) {
+      const fallback = {
+        a: "一个",
+        an: "一个",
+        and: "和",
+        are: "是",
+        in: "在……里",
+        is: "是",
+        of: "……的",
+        on: "在……上",
+        the: "这；这个",
+        to: "到；去；用于不定式"
+      };
+      return fallback[word] || "";
+    }
+
+    function toggleTranslation(index, button) {
+      const el = document.getElementById("translation-" + index);
+      const isOpen = el.classList.toggle("show");
+      button.textContent = isOpen ? "隐藏中文翻译" : "显示中文翻译";
+    }
+  </script>
+</body>
+</html>
