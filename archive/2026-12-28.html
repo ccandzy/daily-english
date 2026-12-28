@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Slow Music Can Calm a Busy Mind</title>
+  <style>
+    :root {
+      --bg-a: #f4efe7;
+      --bg-b: #dcecf2;
+      --paper: #fffdf8;
+      --sidebar: #edf6fb;
+      --ink: #22363c;
+      --muted: #64777c;
+      --accent: #11765f;
+      --accent-deep: #0b5948;
+      --line: #cad9dd;
+      --hover: #d8f4ec;
+      --tooltip: #17353a;
+      --soft: #edf9f4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.55), transparent 28%),
+        linear-gradient(145deg, var(--bg-a) 0%, var(--bg-b) 100%);
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 28px auto;
+      padding: 18px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2.15fr) minmax(280px, 0.95fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card,
+    .sidebar {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 18px 38px rgba(32, 67, 75, 0.08);
+    }
+
+    .card {
+      background: var(--paper);
+      padding: 30px;
+    }
+
+    .sidebar {
+      background: var(--sidebar);
+      padding: 22px;
+      position: sticky;
+      top: 18px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 45px);
+      line-height: 1.12;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .meta {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .tip {
+      margin: 0 0 24px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      background: var(--soft);
+      color: #28544b;
+    }
+
+    .article-block {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .article-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .article-block p {
+      margin: 0 0 12px;
+      font-size: 21px;
+    }
+
+    .toggle-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--accent);
+      color: #f7fffd;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-deep);
+    }
+
+    .translation {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f3fcf8;
+      color: #355556;
+      font-size: 16px;
+    }
+
+    .translation.show {
+      display: block;
+    }
+
+    .word {
+      position: relative;
+      display: inline-block;
+      padding: 0 2px;
+      border-radius: 5px;
+      cursor: help;
+      transition: background-color 0.15s ease;
+    }
+
+    .word:hover {
+      background: var(--hover);
+    }
+
+    .word:hover::after,
+    .word:active::after,
+    .word:focus-visible::after,
+    .word.is-open::after {
+      content: attr(data-meaning);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%);
+      min-width: 64px;
+      max-width: 180px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: var(--tooltip);
+      color: #f4fdfd;
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: center;
+      white-space: normal;
+      z-index: 2;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(17, 118, 95, 0.12);
+      color: var(--accent-deep);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .side-section {
+      margin-bottom: 22px;
+    }
+
+    .side-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .side-section ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .side-section li {
+      margin-bottom: 10px;
+      color: #304248;
+      font-size: 15px;
+    }
+
+    .grammar-card {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .grammar-card summary { cursor: pointer; color: var(--accent-deep); }
+    .grammar-card p { margin: 10px 0 0; font-size: 15px; }
+    .grammar-sentence { color: var(--ink); }
+
+    .footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer a {
+      color: var(--accent-deep);
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        margin: 14px auto;
+        padding: 10px;
+      }
+
+      .card,
+      .sidebar {
+        padding: 18px;
+        border-radius: 18px;
+      }
+
+      .article-block p {
+        font-size: 18px;
+      }
+
+      .word:hover::after,
+      .word:active::after,
+      .word:focus-visible::after,
+      .word.is-open::after {
+        left: 0;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="layout">
+      <main class="card">
+        <h1>Why Slow Music Can Calm a Busy Mind</h1>
+        <p class="meta">Date: 2026-12-28 | Level: B1 (target) | Topic: Music and human emotions — how slow music helps the body relax</p>
+        <p class="tip">读的时候注意音乐速度和身体反应之间的关系，试着用&quot;because&quot;和&quot;so&quot;说出因果关系。</p>
+        <section id="article">
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="music" data-meaning="点击或悬浮可翻译">Music</span> <span class="word" tabindex="0" data-word="can" data-meaning="点击或悬浮可翻译">can</span> <span class="word" tabindex="0" data-word="change" data-meaning="点击或悬浮可翻译">change</span> <span class="word" tabindex="0" data-word="how" data-meaning="点击或悬浮可翻译">how</span> <span class="word" tabindex="0" data-word="we" data-meaning="点击或悬浮可翻译">we</span> <span class="word" tabindex="0" data-word="feel" data-meaning="点击或悬浮可翻译">feel</span> <span class="word" tabindex="0" data-word="very" data-meaning="点击或悬浮可翻译">very</span> <span class="word" tabindex="0" data-word="quickly" data-meaning="点击或悬浮可翻译">quickly.</span> <span class="word" tabindex="0" data-word="think" data-meaning="点击或悬浮可翻译">Think</span> <span class="word" tabindex="0" data-word="about" data-meaning="点击或悬浮可翻译">about</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="wedding" data-meaning="点击或悬浮可翻译">wedding</span> <span class="word" tabindex="0" data-word="party" data-meaning="点击或悬浮可翻译">party.</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">The</span> <span class="word" tabindex="0" data-word="music" data-meaning="点击或悬浮可翻译">music</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="fast" data-meaning="点击或悬浮可翻译">fast</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="loud" data-meaning="点击或悬浮可翻译">loud.</span> <span class="word" tabindex="0" data-word="people" data-meaning="点击或悬浮可翻译">People</span> <span class="word" tabindex="0" data-word="smile" data-meaning="点击或悬浮可翻译">smile</span>, <span class="word" tabindex="0" data-word="dance" data-meaning="点击或悬浮可翻译">dance</span>, <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="talk" data-meaning="点击或悬浮可翻译">talk</span> <span class="word" tabindex="0" data-word="loudly" data-meaning="点击或悬浮可翻译">loudly.</span> <span class="word" tabindex="0" data-word="now" data-meaning="点击或悬浮可翻译">Now</span> <span class="word" tabindex="0" data-word="think" data-meaning="点击或悬浮可翻译">think</span> <span class="word" tabindex="0" data-word="about" data-meaning="点击或悬浮可翻译">about</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="quiet" data-meaning="点击或悬浮可翻译">quiet</span> <span class="word" tabindex="0" data-word="evening" data-meaning="点击或悬浮可翻译">evening</span> <span class="word" tabindex="0" data-word="at" data-meaning="点击或悬浮可翻译">at</span> <span class="word" tabindex="0" data-word="home" data-meaning="点击或悬浮可翻译">home.</span> <span class="word" tabindex="0" data-word="you" data-meaning="点击或悬浮可翻译">You</span> <span class="word" tabindex="0" data-word="play" data-meaning="点击或悬浮可翻译">play</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="slow" data-meaning="点击或悬浮可翻译">slow</span> <span class="word" tabindex="0" data-word="song" data-meaning="点击或悬浮可翻译">song.</span> <span class="word" tabindex="0" data-word="your" data-meaning="点击或悬浮可翻译">Your</span> <span class="word" tabindex="0" data-word="shoulders" data-meaning="点击或悬浮可翻译">shoulders</span> <span class="word" tabindex="0" data-word="drop" data-meaning="点击或悬浮可翻译">drop.</span> <span class="word" tabindex="0" data-word="your" data-meaning="点击或悬浮可翻译">Your</span> <span class="word" tabindex="0" data-word="breathing" data-meaning="点击或悬浮可翻译">breathing</span> <span class="word" tabindex="0" data-word="becomes" data-meaning="点击或悬浮可翻译">becomes</span> <span class="word" tabindex="0" data-word="slower" data-meaning="点击或悬浮可翻译">slower.</span> <span class="word" tabindex="0" data-word="nothing" data-meaning="点击或悬浮可翻译">Nothing</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="your" data-meaning="点击或悬浮可翻译">your</span> <span class="word" tabindex="0" data-word="life" data-meaning="点击或悬浮可翻译">life</span> <span class="word" tabindex="0" data-word="has" data-meaning="点击或悬浮可翻译">has</span> <span class="word" tabindex="0" data-word="changed" data-meaning="点击或悬浮可翻译">changed.</span> <span class="word" tabindex="0" data-word="only" data-meaning="点击或悬浮可翻译">Only</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="music" data-meaning="点击或悬浮可翻译">music</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="different" data-meaning="点击或悬浮可翻译">different.</span> <span class="word" tabindex="0" data-word="but" data-meaning="点击或悬浮可翻译">But</span> <span class="word" tabindex="0" data-word="your" data-meaning="点击或悬浮可翻译">your</span> <span class="word" tabindex="0" data-word="body" data-meaning="点击或悬浮可翻译">body</span> <span class="word" tabindex="0" data-word="reacts" data-meaning="点击或悬浮可翻译">reacts</span> <span class="word" tabindex="0" data-word="at" data-meaning="点击或悬浮可翻译">at</span> <span class="word" tabindex="0" data-word="once" data-meaning="点击或悬浮可翻译">once.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(0, this)">显示中文翻译</button>
+          <div class="translation" id="translation-0">音乐能很快改变我们的感受。想想婚礼派对。音乐又快又响。人们微笑、跳舞、大声说话。再想想家里安静的夜晚。你放一首慢歌。你的肩膀放松下来。你的呼吸变慢了。你的生活没有任何变化。只是音乐不同了。但你的身体立刻有了反应。</div>
+        </div>
+      
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="why" data-meaning="点击或悬浮可翻译">Why</span> <span class="word" tabindex="0" data-word="does" data-meaning="点击或悬浮可翻译">does</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">this</span> <span class="word" tabindex="0" data-word="happen" data-meaning="点击或悬浮可翻译">happen</span>? <span class="word" tabindex="0" data-word="one" data-meaning="点击或悬浮可翻译">One</span> <span class="word" tabindex="0" data-word="reason" data-meaning="点击或悬浮可翻译">reason</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="beat" data-meaning="点击或悬浮可翻译">beat.</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">A</span> <span class="word" tabindex="0" data-word="slow" data-meaning="点击或悬浮可翻译">slow</span> <span class="word" tabindex="0" data-word="song" data-meaning="点击或悬浮可翻译">song</span> <span class="word" tabindex="0" data-word="has" data-meaning="点击或悬浮可翻译">has</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="slow" data-meaning="点击或悬浮可翻译">slow</span>, <span class="word" tabindex="0" data-word="steady" data-meaning="点击或悬浮可翻译">steady</span> <span class="word" tabindex="0" data-word="beat" data-meaning="点击或悬浮可翻译">beat.</span> <span class="word" tabindex="0" data-word="our" data-meaning="点击或悬浮可翻译">Our</span> <span class="word" tabindex="0" data-word="hearts" data-meaning="点击或悬浮可翻译">hearts</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="breathing" data-meaning="点击或悬浮可翻译">breathing</span> <span class="word" tabindex="0" data-word="also" data-meaning="点击或悬浮可翻译">also</span> <span class="word" tabindex="0" data-word="have" data-meaning="点击或悬浮可翻译">have</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="natural" data-meaning="点击或悬浮可翻译">natural</span> <span class="word" tabindex="0" data-word="speed" data-meaning="点击或悬浮可翻译">speed.</span> <span class="word" tabindex="0" data-word="when" data-meaning="点击或悬浮可翻译">When</span> <span class="word" tabindex="0" data-word="we" data-meaning="点击或悬浮可翻译">we</span> <span class="word" tabindex="0" data-word="hear" data-meaning="点击或悬浮可翻译">hear</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="slow" data-meaning="点击或悬浮可翻译">slow</span> <span class="word" tabindex="0" data-word="beat" data-meaning="点击或悬浮可翻译">beat</span>, <span class="word" tabindex="0" data-word="our" data-meaning="点击或悬浮可翻译">our</span> <span class="word" tabindex="0" data-word="bodies" data-meaning="点击或悬浮可翻译">bodies</span> <span class="word" tabindex="0" data-word="often" data-meaning="点击或悬浮可翻译">often</span> <span class="word" tabindex="0" data-word="follow" data-meaning="点击或悬浮可翻译">follow</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">it.</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="called" data-meaning="点击或悬浮可翻译">called</span> &quot;<span class="word" tabindex="0" data-word="entrainment" data-meaning="点击或悬浮可翻译">entrainment.</span>&quot; <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="like" data-meaning="点击或悬浮可翻译">like</span> <span class="word" tabindex="0" data-word="two" data-meaning="点击或悬浮可翻译">two</span> <span class="word" tabindex="0" data-word="clocks" data-meaning="点击或悬浮可翻译">clocks</span> <span class="word" tabindex="0" data-word="slowly" data-meaning="点击或悬浮可翻译">slowly</span> <span class="word" tabindex="0" data-word="matching" data-meaning="点击或悬浮可翻译">matching</span> <span class="word" tabindex="0" data-word="each" data-meaning="点击或悬浮可翻译">each</span> <span class="word" tabindex="0" data-word="other" data-meaning="点击或悬浮可翻译">other.</span> <span class="word" tabindex="0" data-word="fast" data-meaning="点击或悬浮可翻译">Fast</span> <span class="word" tabindex="0" data-word="music" data-meaning="点击或悬浮可翻译">music</span> <span class="word" tabindex="0" data-word="does" data-meaning="点击或悬浮可翻译">does</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="opposite" data-meaning="点击或悬浮可翻译">opposite.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="wakes" data-meaning="点击或悬浮可翻译">wakes</span> <span class="word" tabindex="0" data-word="the" data-meaning="点击或悬浮可翻译">the</span> <span class="word" tabindex="0" data-word="body" data-meaning="点击或悬浮可翻译">body</span> <span class="word" tabindex="0" data-word="up" data-meaning="点击或悬浮可翻译">up.</span> <span class="word" tabindex="0" data-word="that" data-meaning="点击或悬浮可翻译">That</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="why" data-meaning="点击或悬浮可翻译">why</span> <span class="word" tabindex="0" data-word="gyms" data-meaning="点击或悬浮可翻译">gyms</span> <span class="word" tabindex="0" data-word="play" data-meaning="点击或悬浮可翻译">play</span> <span class="word" tabindex="0" data-word="loud" data-meaning="点击或悬浮可翻译">loud</span>, <span class="word" tabindex="0" data-word="fast" data-meaning="点击或悬浮可翻译">fast</span> <span class="word" tabindex="0" data-word="songs" data-meaning="点击或悬浮可翻译">songs</span> <span class="word" tabindex="0" data-word="during" data-meaning="点击或悬浮可翻译">during</span> <span class="word" tabindex="0" data-word="exercise" data-meaning="点击或悬浮可翻译">exercise.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(1, this)">显示中文翻译</button>
+          <div class="translation" id="translation-1">为什么会这样？一个原因是节拍。慢歌有缓慢而稳定的节拍。我们的心跳和呼吸也有自然的节奏。当我们听到慢节拍时，我们的身体常常会跟着它。这叫做&quot;同步&quot;。就像两个时钟慢慢变得一致。快音乐则相反。它让身体清醒起来。这就是为什么健身房在锻炼时播放响亮、快速的歌曲。</div>
+        </div>
+      
+        <div class="article-block">
+          <p><span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">This</span> <span class="word" tabindex="0" data-word="idea" data-meaning="点击或悬浮可翻译">idea</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="useful" data-meaning="点击或悬浮可翻译">useful</span> <span class="word" tabindex="0" data-word="in" data-meaning="点击或悬浮可翻译">in</span> <span class="word" tabindex="0" data-word="daily" data-meaning="点击或悬浮可翻译">daily</span> <span class="word" tabindex="0" data-word="life" data-meaning="点击或悬浮可翻译">life.</span> <span class="word" tabindex="0" data-word="after" data-meaning="点击或悬浮可翻译">After</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="long" data-meaning="点击或悬浮可翻译">long</span> <span class="word" tabindex="0" data-word="day" data-meaning="点击或悬浮可翻译">day</span>, <span class="word" tabindex="0" data-word="you" data-meaning="点击或悬浮可翻译">you</span> <span class="word" tabindex="0" data-word="can" data-meaning="点击或悬浮可翻译">can</span> <span class="word" tabindex="0" data-word="choose" data-meaning="点击或悬浮可翻译">choose</span> <span class="word" tabindex="0" data-word="music" data-meaning="点击或悬浮可翻译">music</span> <span class="word" tabindex="0" data-word="on" data-meaning="点击或悬浮可翻译">on</span> <span class="word" tabindex="0" data-word="purpose" data-meaning="点击或悬浮可翻译">purpose.</span> <span class="word" tabindex="0" data-word="if" data-meaning="点击或悬浮可翻译">If</span> <span class="word" tabindex="0" data-word="you" data-meaning="点击或悬浮可翻译">you</span> <span class="word" tabindex="0" data-word="feel" data-meaning="点击或悬浮可翻译">feel</span> <span class="word" tabindex="0" data-word="stressed" data-meaning="点击或悬浮可翻译">stressed</span>, <span class="word" tabindex="0" data-word="try" data-meaning="点击或悬浮可翻译">try</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="slow" data-meaning="点击或悬浮可翻译">slow</span> <span class="word" tabindex="0" data-word="song" data-meaning="点击或悬浮可翻译">song</span> <span class="word" tabindex="0" data-word="for" data-meaning="点击或悬浮可翻译">for</span> <span class="word" tabindex="0" data-word="ten" data-meaning="点击或悬浮可翻译">ten</span> <span class="word" tabindex="0" data-word="minutes" data-meaning="点击或悬浮可翻译">minutes.</span> <span class="word" tabindex="0" data-word="sit" data-meaning="点击或悬浮可翻译">Sit</span> <span class="word" tabindex="0" data-word="down" data-meaning="点击或悬浮可翻译">down</span> <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="listen" data-meaning="点击或悬浮可翻译">listen.</span> <span class="word" tabindex="0" data-word="do" data-meaning="点击或悬浮可翻译">Do</span> <span class="word" tabindex="0" data-word="not" data-meaning="点击或悬浮可翻译">not</span> <span class="word" tabindex="0" data-word="check" data-meaning="点击或悬浮可翻译">check</span> <span class="word" tabindex="0" data-word="your" data-meaning="点击或悬浮可翻译">your</span> <span class="word" tabindex="0" data-word="phone" data-meaning="点击或悬浮可翻译">phone.</span> <span class="word" tabindex="0" data-word="many" data-meaning="点击或悬浮可翻译">Many</span> <span class="word" tabindex="0" data-word="people" data-meaning="点击或悬浮可翻译">people</span> <span class="word" tabindex="0" data-word="say" data-meaning="点击或悬浮可翻译">say</span> <span class="word" tabindex="0" data-word="this" data-meaning="点击或悬浮可翻译">this</span> <span class="word" tabindex="0" data-word="helps" data-meaning="点击或悬浮可翻译">helps</span> <span class="word" tabindex="0" data-word="them" data-meaning="点击或悬浮可翻译">them</span> <span class="word" tabindex="0" data-word="feel" data-meaning="点击或悬浮可翻译">feel</span> <span class="word" tabindex="0" data-word="calmer" data-meaning="点击或悬浮可翻译">calmer</span> <span class="word" tabindex="0" data-word="before" data-meaning="点击或悬浮可翻译">before</span> <span class="word" tabindex="0" data-word="sleep" data-meaning="点击或悬浮可翻译">sleep.</span> <span class="word" tabindex="0" data-word="of" data-meaning="点击或悬浮可翻译">Of</span> <span class="word" tabindex="0" data-word="course" data-meaning="点击或悬浮可翻译">course</span>, <span class="word" tabindex="0" data-word="music" data-meaning="点击或悬浮可翻译">music</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="not" data-meaning="点击或悬浮可翻译">not</span> <span class="word" tabindex="0" data-word="medicine" data-meaning="点击或悬浮可翻译">medicine.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="cannot" data-meaning="点击或悬浮可翻译">cannot</span> <span class="word" tabindex="0" data-word="fix" data-meaning="点击或悬浮可翻译">fix</span> <span class="word" tabindex="0" data-word="every" data-meaning="点击或悬浮可翻译">every</span> <span class="word" tabindex="0" data-word="problem" data-meaning="点击或悬浮可翻译">problem.</span> <span class="word" tabindex="0" data-word="but" data-meaning="点击或悬浮可翻译">But</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">it</span> <span class="word" tabindex="0" data-word="is" data-meaning="点击或悬浮可翻译">is</span> <span class="word" tabindex="0" data-word="a" data-meaning="点击或悬浮可翻译">a</span> <span class="word" tabindex="0" data-word="simple" data-meaning="点击或悬浮可翻译">simple</span> <span class="word" tabindex="0" data-word="tool" data-meaning="点击或悬浮可翻译">tool.</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">It</span> <span class="word" tabindex="0" data-word="costs" data-meaning="点击或悬浮可翻译">costs</span> <span class="word" tabindex="0" data-word="nothing" data-meaning="点击或悬浮可翻译">nothing</span>, <span class="word" tabindex="0" data-word="and" data-meaning="点击或悬浮可翻译">and</span> <span class="word" tabindex="0" data-word="you" data-meaning="点击或悬浮可翻译">you</span> <span class="word" tabindex="0" data-word="can" data-meaning="点击或悬浮可翻译">can</span> <span class="word" tabindex="0" data-word="use" data-meaning="点击或悬浮可翻译">use</span> <span class="word" tabindex="0" data-word="it" data-meaning="点击或悬浮可翻译">it</span> <span class="word" tabindex="0" data-word="any" data-meaning="点击或悬浮可翻译">any</span> <span class="word" tabindex="0" data-word="time" data-meaning="点击或悬浮可翻译">time.</span></p>
+          <button class="toggle-btn" type="button" onclick="toggleTranslation(2, this)">显示中文翻译</button>
+          <div class="translation" id="translation-2">这个想法在日常生活中很有用。漫长的一天之后，你可以有目的地选择音乐。如果你感到有压力，试着听十分钟慢歌。坐下来听。不要看手机。很多人说这能帮助他们在睡前感觉更平静。当然，音乐不是药。它不能解决所有问题。但它是一个简单的工具。它不花钱，而且你随时都可以使用。</div>
+        </div>
+      </section>
+        <p class="footer">
+          AI-generated lesson for daily English reading.
+          <br>Word translation on hover or tap uses the MyMemory public translation API.
+          <br>Site: <a href="https://ccandzy.github.io/daily-english/">https://ccandzy.github.io/daily-english/</a>
+        </p>
+      </main>
+
+      <aside class="sidebar">
+        <div class="side-section">
+          <span class="label">Phrases</span>
+          <h2>Short Phrases</h2>
+          <ul><li><strong>at once</strong>: 立刻，马上</li><li><strong>wake up</strong>: 唤醒，使清醒</li><li><strong>on purpose</strong>: 故意地，有目的地</li><li><strong>of course</strong>: 当然</li><li><strong>any time</strong>: 任何时候</li></ul>
+        </div>
+
+        <div class="side-section">
+          <span class="label">Hard Words</span>
+          <h2>Difficult Words</h2>
+          <ul><li><strong>react</strong>: 反应</li><li><strong>steady</strong>: 稳定的</li><li><strong>natural</strong>: 自然的</li><li><strong>entrainment</strong>: 同步（身体节奏跟随外部节奏）</li><li><strong>stressed</strong>: 有压力的</li></ul>
+        </div>
+
+        <div class="side-section">
+          <span class="label">Common Words</span>
+          <h2>Useful Words</h2>
+          <ul><li><strong>beat</strong>: 节拍</li><li><strong>breathing</strong>: 呼吸</li><li><strong>shoulders</strong>: 肩膀</li><li><strong>calmer</strong>: 更平静的</li><li><strong>tool</strong>: 工具</li></ul>
+        </div>
+        <section class="side-section" aria-label="语法小课堂">
+    <span class="label">Grammar</span>
+    <h2>语法小课堂</h2>
+    
+    <details class="grammar-card">
+      <summary>一般现在时表示普遍事实</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>Music can change how we feel very quickly.</p>
+      <p><strong>结构：</strong>主语 + can + 动词原形 + 宾语</p>
+      <p><strong>说明：</strong>用&quot;can + 动词原形&quot;表达一般能力或普遍情况，不指某一次具体动作。</p>
+      <p><strong>仿写：</strong>Music can help you sleep better.</p>
+      <p>音乐能帮助你睡得更好。</p>
+    </details>
+    <details class="grammar-card">
+      <summary>形容词比较级</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>Your breathing becomes slower.</p>
+      <p><strong>结构：</strong>主语 + become + 形容词比较级</p>
+      <p><strong>说明：</strong>&quot;become + 比较级&quot;表示状态发生变化，变得更……。</p>
+      <p><strong>仿写：</strong>After the walk, my legs felt stronger.</p>
+      <p>散步之后，我的腿感觉更有力了。</p>
+    </details>
+    <details class="grammar-card">
+      <summary>用&quot;why&quot;引导的原因说明</summary>
+      <p class="grammar-sentence"><strong>文中原句：</strong>That is why gyms play loud, fast songs during exercise.</p>
+      <p><strong>结构：</strong>That is why + 主语 + 动词</p>
+      <p><strong>说明：</strong>&quot;That is why...&quot;用来引出结果或原因，意思是&quot;这就是为什么……&quot;。</p>
+      <p><strong>仿写：</strong>That is why I always drink water after running.</p>
+      <p>这就是为什么我跑步后总是喝水。</p>
+    </details>
+  </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const translationCache = new Map();
+    const words = Array.from(document.querySelectorAll(".word"));
+
+    for (const word of words) {
+      word.addEventListener("mouseenter", () => {
+        loadTranslation(word);
+      });
+
+      word.addEventListener("focus", () => {
+        loadTranslation(word);
+      });
+
+      word.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const willOpen = !word.classList.contains("is-open");
+        closeWordTooltips();
+        if (willOpen) {
+          word.classList.add("is-open");
+          loadTranslation(word);
+        }
+      });
+    }
+
+    document.addEventListener("click", () => {
+      closeWordTooltips();
+    });
+
+    function closeWordTooltips() {
+      for (const word of words) {
+        word.classList.remove("is-open");
+      }
+    }
+
+    async function loadTranslation(word) {
+      const key = word.dataset.word || normalizeWord(word.textContent || "");
+      if (!key) {
+        word.dataset.meaning = "暂无翻译";
+        return;
+      }
+
+      if (translationCache.has(key)) {
+        word.dataset.meaning = translationCache.get(key);
+        return;
+      }
+
+      word.dataset.meaning = "翻译中...";
+
+      try {
+        const params = new URLSearchParams({
+          q: key,
+          langpair: "en|zh-CN",
+          mt: "1"
+        });
+        const response = await fetch("https://api.mymemory.translated.net/get?" + params.toString());
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+        const translated =
+          data?.responseData?.translatedText ||
+          data?.matches?.find((item) => item?.translation)?.translation ||
+          "";
+
+        const clean = normalizeTranslation(translated, key);
+        const finalMeaning = clean || "暂无翻译";
+        translationCache.set(key, finalMeaning);
+        word.dataset.meaning = finalMeaning;
+      } catch (error) {
+        const fallback = localFallback(key);
+        const finalMeaning = fallback || "翻译失败，请稍后再试";
+        translationCache.set(key, finalMeaning);
+        word.dataset.meaning = finalMeaning;
+      }
+    }
+
+    function normalizeWord(value) {
+      return String(value).toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
+    }
+
+    function normalizeTranslation(value, sourceWord) {
+      const text = String(value || "").trim();
+      if (!text) {
+        return "";
+      }
+
+      const lowered = text.toLowerCase();
+      if (lowered === String(sourceWord).toLowerCase()) {
+        return "";
+      }
+
+      return text.replace(/^zh-cn\|/i, "").trim();
+    }
+
+    function localFallback(word) {
+      const fallback = {
+        a: "一个",
+        an: "一个",
+        and: "和",
+        are: "是",
+        in: "在……里",
+        is: "是",
+        of: "……的",
+        on: "在……上",
+        the: "这；这个",
+        to: "到；去；用于不定式"
+      };
+      return fallback[word] || "";
+    }
+
+    function toggleTranslation(index, button) {
+      const el = document.getElementById("translation-" + index);
+      const isOpen = el.classList.toggle("show");
+      button.textContent = isOpen ? "隐藏中文翻译" : "显示中文翻译";
+    }
+  </script>
+</body>
+</html>
